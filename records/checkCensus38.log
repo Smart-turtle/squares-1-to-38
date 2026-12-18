@@ -1,0 +1,11 @@
+Verified saved Lean digests and 615 axiom reports.
+Reconstructed all 45 module sources. Both logs have the same digest.
+Ten terminal controls accepted through each of 11 cutoffs.
+Recomputed 15019 short exclusions covering 146001 extended codes.
+Codes with a completion 133128 excluded roots 1644079
+Full, trimmed and remaining root counts 9700595 3029548 1385469
+Root SHA-256, ordered by minimum then mask df32a43ae6773d3f44727d27133e06550c81c4eb7096ed7baf71592cdbbed29a
+Retained events in the archived run 5556385539856 out of 5561642557236
+Retained counters SHA-256 47bccb976eb7e5471f9e70f9631f723c1956c3fdddcd09c1814994d721a42984
+All ten vectors have retained roots. This does not certify completeness.
+Every checked layer matches the published reduced data.

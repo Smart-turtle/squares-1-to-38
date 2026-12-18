@@ -1,0 +1,22 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "options": [
+    "--trust=0",
+    "-j1",
+    "-DElab.async=false",
+    "-M15200",
+    "-o",
+    "Census38.olean",
+    "Census38.lean"
+  ],
+  "source": "eea9a347510789656b391e3ad88431c0ea26219965b352de0e7d81633369333e",
+  "output": "88817838513580a0a3f31dfa18137dc8b96125acc46a3f4eaa31c48b3c42e959",
+  "seconds": 6253.99,
+  "exit_code": 0,
+  "source_files": 1,
+  "isolated": true,
+  "theorems": 615,
+  "distinct": 615,
+  "local_dependencies": {}
+}

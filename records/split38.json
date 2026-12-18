@@ -1,0 +1,285 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "options": [
+    "--trust=0",
+    "-j1",
+    "-DElab.async=false",
+    "-M7600"
+  ],
+  "source": "eea9a347510789656b391e3ad88431c0ea26219965b352de0e7d81633369333e",
+  "output": "88817838513580a0a3f31dfa18137dc8b96125acc46a3f4eaa31c48b3c42e959",
+  "jobs": 2,
+  "seconds": 3595.04,
+  "modules": [
+    {
+      "name": "PackAuditCore38",
+      "seconds": 124.95,
+      "source": "645eb0705901d8acf447f31ad997eebff3383ded5d13c1debd141d895b7322ae",
+      "exit_code": 0
+    },
+    {
+      "name": "PackAudit38Part00",
+      "seconds": 180.83,
+      "source": "8b197aa2c59ae77a35b8896d30aae500ccfe657f72918f20e4b409ba19d41c26",
+      "exit_code": 0
+    },
+    {
+      "name": "PackAudit38Part01",
+      "seconds": 168.35,
+      "source": "6b7e635de1c55a97f23b358fabbc06b99a5dc1b61dfa9aff396d7c03056b0e58",
+      "exit_code": 0
+    },
+    {
+      "name": "PackAudit38Part02",
+      "seconds": 154.29,
+      "source": "be55ab5d3100c2426336e8f01b14f379a76670fbf4971c53c62690619218434a",
+      "exit_code": 0
+    },
+    {
+      "name": "PackAudit38Part03",
+      "seconds": 149.12,
+      "source": "45ce770eee94dfd65580f221e41fd494c2c9edf3bc85f7dc37a28a18f68e342f",
+      "exit_code": 0
+    },
+    {
+      "name": "PackAudit38Part04",
+      "seconds": 150.26,
+      "source": "e2312adfc886ec22a2608f03a90a868bec36270ff4ad66920c78830221cab065",
+      "exit_code": 0
+    },
+    {
+      "name": "PackAudit38Part05",
+      "seconds": 148.96,
+      "source": "f4a5016f23e8b42e6a1bd1d72c37c6c3c2f135c82c22461d34e7d6a28face08c",
+      "exit_code": 0
+    },
+    {
+      "name": "PackAudit38Part06",
+      "seconds": 145.03,
+      "source": "e105ecc5622c89678c82f671ac549c5dd4d6139e26b1f43a739a7db7d818ad42",
+      "exit_code": 0
+    },
+    {
+      "name": "PackAudit38Part07",
+      "seconds": 150.61,
+      "source": "2184d1d4846f887152b7fb554bba6010a811df55355ecfedac5fb06221a5f739",
+      "exit_code": 0
+    },
+    {
+      "name": "PackAudit38Part08",
+      "seconds": 138.64,
+      "source": "35310014e9bd44e40e9f53ddcbe9dca55c9f58b2f292e82b8c6a59d5c21f3f6c",
+      "exit_code": 0
+    },
+    {
+      "name": "PackAudit38Part09",
+      "seconds": 158.28,
+      "source": "fc52ad93477c866a327e713d431882d2311ec741414d80979ab0282d1adaa8cb",
+      "exit_code": 0
+    },
+    {
+      "name": "PackAudit38Part10",
+      "seconds": 135.18,
+      "source": "e113a5109f633c3f8bca4ef85c6740adc17524b01418b33167bf110e9a7618c8",
+      "exit_code": 0
+    },
+    {
+      "name": "PackAudit38Part11",
+      "seconds": 128.96,
+      "source": "6630030027efdde7a9815c670e22b99f06d00ffbd38b5ac2fc4c8e01a6c04d2b",
+      "exit_code": 0
+    },
+    {
+      "name": "PackAudit38Part12",
+      "seconds": 144.13,
+      "source": "f5bc7c1bfd25a2b1caefd9d72d6277e5655c6043dffe81df6105adea9e169dee",
+      "exit_code": 0
+    },
+    {
+      "name": "PackAudit38Part13",
+      "seconds": 141.41,
+      "source": "06f439f2d088d9852b79ac570416da9884d40954ac550c3fa1ed4eb0572f2fbe",
+      "exit_code": 0
+    },
+    {
+      "name": "PackAudit38Part14",
+      "seconds": 136.5,
+      "source": "89a6426c16c779ff941b70ed3bfbfe20973fb6a783db37cb718d81007cac413d",
+      "exit_code": 0
+    },
+    {
+      "name": "PackAudit38Part15",
+      "seconds": 131.18,
+      "source": "76d20dd58ecc10a778196f46ca78222755bbe824191ace6f4b3a210237ac921c",
+      "exit_code": 0
+    },
+    {
+      "name": "PackAudit38Part16",
+      "seconds": 144.5,
+      "source": "79623cc79b8170a8c691a493a772fb9b6c8c30e13f14875b624034388bee9e14",
+      "exit_code": 0
+    },
+    {
+      "name": "PackAudit38Part17",
+      "seconds": 150.76,
+      "source": "3f834696350470451e83447b69ddaddcefd60c5736cfdd37d30f6bd9732ad12f",
+      "exit_code": 0
+    },
+    {
+      "name": "PackAudit38Part18",
+      "seconds": 130.78,
+      "source": "79f45b4c46a148787831640ac88ec971b81790160deb1d3b7f52c78ff6e5b072",
+      "exit_code": 0
+    },
+    {
+      "name": "PackAudit38Part19",
+      "seconds": 131.47,
+      "source": "77c27d658032e262c614d6b4acddf7dd1c958c2adf0ddc439e2bb5466a20711c",
+      "exit_code": 0
+    },
+    {
+      "name": "PackAudit38Part20",
+      "seconds": 144.64,
+      "source": "350213fec392206631b9d24dea5116caf6da1001581cc04ca30f64dc812a3a17",
+      "exit_code": 0
+    },
+    {
+      "name": "PackAudit38Part21",
+      "seconds": 131.77,
+      "source": "3b82c44f1e71853b2b72972fa98d8496e34cc1301ecfdf9d8afb1d83e46a1afc",
+      "exit_code": 0
+    },
+    {
+      "name": "PackAudit38Part22",
+      "seconds": 139.83,
+      "source": "c64bb2eea7f765198abcbdf90ea775e398921067e87f717b2fdb2a6bf1016697",
+      "exit_code": 0
+    },
+    {
+      "name": "PackAudit38Part23",
+      "seconds": 134.07,
+      "source": "01ba74a87e5859e8c48925ab934c749032e7cd36dc2b3571e8061e1003d9f576",
+      "exit_code": 0
+    },
+    {
+      "name": "PackAudit38Part24",
+      "seconds": 137.08,
+      "source": "7ce9a3fd0fa3e6db91df2db51e1aa40817c561ce451ecf7848f0ff034e7250d2",
+      "exit_code": 0
+    },
+    {
+      "name": "PackAudit38Part25",
+      "seconds": 139.38,
+      "source": "1120e081e7db21298e2501d9c3fe4d15bab86d888b9a7d1025ee0463f9dd939a",
+      "exit_code": 0
+    },
+    {
+      "name": "PackAudit38Part26",
+      "seconds": 147.41,
+      "source": "28a6bb16e6f64dcaf22f4821c2402fab7bfd116e7c6b824b4ca920b1585e9777",
+      "exit_code": 0
+    },
+    {
+      "name": "PackAudit38Part27",
+      "seconds": 154.48,
+      "source": "d524605d61fdd508c8e99f5556a6090fb0f2ef3493d6fb51eed2348b8cbf4f78",
+      "exit_code": 0
+    },
+    {
+      "name": "PackAudit38Part28",
+      "seconds": 126.58,
+      "source": "b6831d6684065a6f6051111d8341d99c9cd0607e53fb2e618b2344d7d7492863",
+      "exit_code": 0
+    },
+    {
+      "name": "PackAudit38Part29",
+      "seconds": 153.12,
+      "source": "4c53f8d1fe1f8459808f62e79d39323f880a07e2273f8b5a4682f3630e8e58f9",
+      "exit_code": 0
+    },
+    {
+      "name": "PackAudit38Part30",
+      "seconds": 156.58,
+      "source": "df26c8a418ada101725503c575e1b35cce2b9d35507cf2cc4582c40913be4abb",
+      "exit_code": 0
+    },
+    {
+      "name": "PackAudit38Part31",
+      "seconds": 143.69,
+      "source": "0cbf96c1e36b03d6dad5bc3036d09d4b53adfb529e7bd6d28038ef4ffb69979f",
+      "exit_code": 0
+    },
+    {
+      "name": "PackAudit38Part32",
+      "seconds": 146.27,
+      "source": "7e942d05913bd5c289ef1a32decbbc85a4bc04e3a5a20373f9e7b89fa41a9cb6",
+      "exit_code": 0
+    },
+    {
+      "name": "PackAudit38Part33",
+      "seconds": 145.78,
+      "source": "7dd9fce39c3867edd132302422c96d4935f256704cdfe7eb3b2080c8f66d9117",
+      "exit_code": 0
+    },
+    {
+      "name": "PackAudit38Part34",
+      "seconds": 139.8,
+      "source": "1bd47e4357bf433d402deba4cc4da57bd0febbb53e81a9f5d0b29ee906f62114",
+      "exit_code": 0
+    },
+    {
+      "name": "PackAudit38Part35",
+      "seconds": 139.61,
+      "source": "f5de5b0aa756d5060e37842c4f3ef02a49a1fddd0adc14e35b0d59a8428e18aa",
+      "exit_code": 0
+    },
+    {
+      "name": "PackAudit38Part36",
+      "seconds": 164.13,
+      "source": "9996f3e2efbc5ee72dba96e80f8d23359c742f270edc7f63e188b6c39bf3aa5a",
+      "exit_code": 0
+    },
+    {
+      "name": "PackAudit38Part37",
+      "seconds": 178.54,
+      "source": "7355f5a743018913d4921998d47d821b60d2819cd4edcb034d005e3cea5ec2db",
+      "exit_code": 0
+    },
+    {
+      "name": "PackAudit38Part38",
+      "seconds": 199.35,
+      "source": "1a52b4d4fe928deb5d179225ac91dfeda657b00a385b901c2da7c923746407d1",
+      "exit_code": 0
+    },
+    {
+      "name": "PackAudit38Part39",
+      "seconds": 188.08,
+      "source": "6c1fd4392f1c568991c458e0d2a10b0a347f45de46da832a6eeb7c5d53929453",
+      "exit_code": 0
+    },
+    {
+      "name": "PackAudit38Part40",
+      "seconds": 239.83,
+      "source": "cd071e13e8e111eb3560b7e499461df5c21dca00425208306c7acca91e067bf2",
+      "exit_code": 0
+    },
+    {
+      "name": "PackAudit38Part41",
+      "seconds": 232.33,
+      "source": "0320933392adf8307bdaf7f829a499d1829cac336a9c4e81e06d8280d0280a92",
+      "exit_code": 0
+    },
+    {
+      "name": "PackAudit38Part42",
+      "seconds": 138.38,
+      "source": "1981bb4ad33453642d1febc16a8141d2564d889ea2713b2e446cad11ba2e9910",
+      "exit_code": 0
+    },
+    {
+      "name": "PackAuditFinal38",
+      "seconds": 142.43,
+      "source": "7521caedf145461130f566cd9cf72a9b30bacd310d010801c6c273abd45d066d",
+      "exit_code": 0
+    }
+  ]
+}
