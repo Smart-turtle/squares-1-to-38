@@ -149,6 +149,12 @@ python -I -S -B -X utf8 checkLow38.py --run fresh-low.jsonl --threads 8
 
 Each [record](records/low38.jsonl) is a JSON array giving the minimum, initial mask, number of events and output list. Compare the digest after sorting by minimum and mask. This computation uses the original fixed-chain condition. It provides external evidence for `Delay38.noLow` and `Border38.noRare`. The corresponding Lean statements are still hypotheses.
 
+## Check which searches reached completion
+
+[Trace the retries](RETRIES.md) from the original ZIP without running any code from it. The two histories contain 7,990 and 897 event-limit stops. Each one was followed by further work. Jobs that stopped on a first hit were also completed. The checker compares every final projection counter and vector with the 12-part replay.
+
+[提前中止记录的复查](RETRIES.md#如何处理提前停止的计算)逐个核对了超限和发现首行后返回的任务。两套记录都为每个首组保留了一个完整结果。
+
 ## Compare any completed run
 
 For a run saved in `fresh`, compare every layer with the archived calculation. For the original 12-part run, extract the [supplementary archive](https://github.com/Smart-turtle/squares-1-to-38/releases/download/v1.0.0/MSE-2049089-grid-1218-unified.zip) into the repository root. Use the matching command below.

@@ -1,0 +1,9 @@
+Matched 43 batch manifests and input lists by numerical mask.
+Checked the ranks of all small-root retries using subset counts.
+Earlier search 26678 initial blocks, 5049 initial limits, 2941 further limits.
+Earlier search had 9700595 completed inputs, 1 exhaustive rerun(s) after a first hit, 2 output rows and 4629547316762 events.
+Projection 26678 initial blocks, 887 initial limits, 10 further limits.
+Projection had 9700595 completed inputs, 4 exhaustive rerun(s) after a first hit, 10 output rows and 5561642557236 events.
+Resolved every stopped input. No duplicate or missing final decision.
+Matched the 12-part replay counter by counter across 30615 blocks and all ten rows.
+This tests the records. It does not repeat the search.
