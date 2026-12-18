@@ -8,6 +8,18 @@
 
 **中文**　允许实坐标和边界接触，方块各边与容器平行。计算机辅助证明给出最小边长 139。可先读[中文论文](paper/Squares38-ZH.pdf)、[搜索源码复核](搜索代码复核.md)和[手算排除](人工复核.md)。Lean 已检查若干独立部分，全量覆盖仍依靠外部穷举。此稿供公开复核，尚未经同行评审。[798 个文件的独立存档](https://archive.softwareheritage.org/swh:1:dir:b8cad9a01a2f5b908386c3e845f698cd368e7fd4)可[离线核对](ARCHIVE.md#怎样核验存档)。另见[解除底边固定后的变化](解除底边固定.md)及[逐项检查记录](records/checkDelay.log)。
 
+## Check the printed tables directly
+
+Run `python -I -S -B -X utf8 checkPaper38.py` to read the five tables in [main.tex](paper/main.tex), recompute the arithmetic and compare the data with the saved records. The [output](records/checkPaper38.log) includes 23 bottom chains and all 19 interval exchanges. For a self-contained test, copy just [checkPaper38.py](checkPaper38.py) and the TeX file into an empty directory and run the following command.
+
+~~~sh
+python -I -S -B -X utf8 checkPaper38.py main.tex --alone
+~~~
+
+This mode uses no JSON files, LaTeX or compiler. For each forced column the script lists every vertical order of its squares. It removes an order only when another column has no order left that agrees on all shared squares. A packing would retain its own order in every column at each step. All five families lose every order in at least one column. A reported triple gives the column that lost its last order, the column used for comparison and the pass number. Earlier comparisons can contribute to the contradiction. Both modes take the ten horizontal vectors from the table. Neither can detect an additional vector omitted by the full search.
+
+[表格复核](checkPaper38.py)直接读取英文稿里的坐标、分层计数、十个向量和 26 个满列。程序列出每一列所有可能的上下顺序。若另一列没有任何顺序能使两列共有的正方形都处在同一高度，才删除这个顺序。真实排布在每列的顺序都会保留下来。五组都至少有一列被删空。输出三元组依次给出被删空的列、最后一次比较用的列和轮次。该检验仍以论文给出的十个向量为输入。
+
 ## Recompute ten examples in a browser
 
 [Download the offline search page](https://github.com/Smart-turtle/squares-1-to-38/raw/refs/heads/main/replay38.html) and open it locally. **Run all 10** performs 28,271,357 search events. Six selected prefixes lead to the ten listed vectors and four complete small subtrees yield none. The page checks vertical contradictions and can try your own initial set. See [what is fixed and how to rebuild it](REPLAY.md). These examples cover only part of the search.

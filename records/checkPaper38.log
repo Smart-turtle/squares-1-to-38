@@ -1,0 +1,13 @@
+Source SHA-256 16d2fcd136c7235371046c4ac7ca860e3e2ead519191e3055c276c173dda0753
+138 37 squares, 666 separated pairs, area 18983
+139 38 squares, 703 separated pairs, area 19019
+Twelve parts, totals 9700595 5561642557236 10 and counter bound K 24190361
+Ten distinct vectors of length 37 and 23 bottom chains.
+17 6 full columns, first empty domain after comparison (60, 74, 1)
+21 6 full columns, first empty domain after comparison (101, 108, 1)
+23a 4 full columns, first empty domain after comparison (51, 62, 1)
+23b 5 full columns, first empty domain after comparison (100, 106, 1)
+29 5 full columns, first empty domain after comparison (36, 52, 1)
+All 26 rows, 19 exchanges and five contradictions checked.
+Compared with repository records.
+The exhaustiveness of the horizontal search is a separate computation.
