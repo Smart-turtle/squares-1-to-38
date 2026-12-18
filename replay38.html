@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>1–38 · 局部搜索复算 / Replay selected searches</title>
+<style>
+:root{--bg:#f6f6ef;--paper:#fffefa;--ink:#152f2f;--green:#076d59;--dark:#0a4c43;--muted:#4e6763;--soft:#e3f4e8;--line:#d5ded5;--accent:#a45721;--tan:#ffedda;--mono:Consolas,monospace}
+*{box-sizing:border-box}html{scrollbar-gutter:stable}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Segoe UI','Microsoft YaHei UI',sans-serif;font-variant-numeric:tabular-nums}
+main,footer,header{width:min(1130px,93%);margin:0 auto}
+header,.flex,.controls,.trail,.cardHead,.stats,.meta,.key{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{min-height:72px;justify-content:space-between;border-bottom:1px solid var(--line)}
+.mark{background:var(--dark);color:#fffefa;width:38px;height:38px;display:grid;place-items:center;border-radius:8px;font:bold 18px var(--mono);letter-spacing:-1px}
+.brand{font-weight:700;letter-spacing:.045em;font-size:14px}
+a{color:var(--green);text-underline-offset:4px}
+nav{display:flex;gap:20px;align-items:center;font-size:14px}
+.intro{padding:26px 0 18px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3vw,36px);line-height:1.24;letter-spacing:-.02em;margin-bottom:8px}
+h2{font-size:20px;line-height:1.4}h3{font-size:15px;margin-bottom:8px}
+.lead{max-width:790px;font-size:15px;color:var(--muted)}
+button,input{font:inherit;color:inherit}
+button{border:1px solid #a9c0b6;border-radius:8px;background:var(--paper);padding:8px 14px;font-weight:600;font-size:14px;cursor:pointer}
+button:not(:disabled):hover{border-color:var(--green);color:var(--green);background:var(--soft)}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #d77639;outline-offset:3px}
+.primary{background:var(--green);color:white;border-color:var(--green);padding:12px 22px;font-size:16px}
+.primary:hover:not(:disabled){color:white;background:var(--dark)}
+#stop{color:#953927}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);background:#123e39;color:white;border-radius:14px;gap:0;padding:13px 4px}
+.stat{padding:2px 20px;border-right:1px solid #37625a}
+.stat:last-child{border:none}
+.stat span{display:block;color:#c8e0d5;font-size:13px;line-height:1.5}
+.stat strong{font-size:clamp(21px,2.1vw,28px);font-weight:600;letter-spacing:-.01em;line-height:1.4}
+.status{display:flex;align-items:center;gap:10px;min-height:52px;color:var(--muted);font-size:14px;padding:8px 3px}
+.status i{display:block;width:9px;height:9px;background:#6f8d83;border-radius:50%;flex:none}
+.status[data-kind="ok"]{color:var(--green)}
+.status[data-kind="ok"] i{background:var(--green)}
+.status[data-kind="warning"]{color:#8e3c15}
+.status[data-kind="warning"] i{background:#c25a23}
+.status[data-kind="busy"] i{background:#c2832e}
+.layout{display:grid;grid-template-columns:320px minmax(0,1fr);gap:16px;align-items:start}
+section,aside,details.note{background:var(--paper);border:1px solid var(--line);border-radius:14px;min-width:0}
+aside{padding:16px}
+.sub{font-size:12px;font-weight:600;letter-spacing:.045em;color:var(--muted);margin:4px 0 9px}
+.divider{margin-top:18px;padding-top:12px;border-top:1px solid var(--line)}
+.choice{display:flex;align-items:center;width:100%;justify-content:space-between;text-align:left;background:transparent;gap:4px;padding:8px;border-color:transparent;font-weight:500}
+.choice[aria-pressed=true],.tab[aria-pressed=true]{background:var(--soft);color:var(--dark);border-color:#97c3a7}
+.num{font:13px var(--mono);color:var(--muted);min-width:23px}
+.choice>span:nth-child(2){flex:1}
+.flag{font-size:12px;color:var(--muted)}
+.flag.ok{color:var(--green);font-weight:bold}
+.flag.warn{color:#983b18}
+.detail{padding:19px 22px}
+.cardHead{justify-content:space-between;margin-bottom:9px}
+.meta{font-size:13px;color:var(--muted);gap:15px;overflow-wrap:anywhere}
+.trail{gap:5px;margin:11px 0 6px}
+.chip{font:13px/1.6 var(--mono);padding:4px 8px;border-radius:6px;background:#f0f1e9;max-width:100%;overflow-wrap:anywhere}
+.chip b{font-weight:600;color:#4a605a;margin-right:5px}
+.mono{font:13px var(--mono);word-break:break-all}
+.key{gap:16px;font-size:13px;color:var(--muted);margin-bottom:8px}
+.sw{display:inline-block;width:13px;height:9px;margin-right:5px;border-radius:2px;background:#08755f}
+.sw.in{background:#b56129}
+#chart svg{display:block;width:100%;max-height:420px}
+#chart{margin-top:8px}
+.result{border-radius:9px;background:#f0f1e9;padding:12px 14px;font-size:14px;line-height:1.6;margin:12px 0}
+.result.good{background:#e3f3e8;color:#104b3e}
+.result.warning{background:var(--tan);color:#863419}
+#switch{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.tab{font-size:13px;padding:4px 9px}
+.caption{font-size:13px;color:var(--muted)}
+summary{cursor:pointer;font-weight:600;color:var(--green)}
+details{font-size:14px}
+details p{margin:9px 0}
+details.note{padding:16px 20px;margin:16px 0}
+input:disabled{opacity:.7}input{border:1px solid #a9c0b6;border-radius:8px;width:min(100%,350px);padding:8px 12px;font-size:15px}
+.wrap{white-space:pre-wrap;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
+footer{display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap;padding:12px 0 28px;color:var(--muted);font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:920px){
+.layout{grid-template-columns:252px minmax(0,1fr);gap:12px}
+aside,.detail{padding:14px}
+.intro{grid-template-columns:1fr}.stat{padding:3px 12px}
+}
+@media(max-width:740px){
+main,footer,header{width:94%}
+header{padding:12px 0;gap:8px}
+nav{gap:12px}.brand{font-size:12px}.mark{width:30px;height:30px;font-size:15px}
+.intro{padding:18px 0 12px}
+.stats{grid-template-columns:repeat(2,1fr);row-gap:12px}.stat:nth-child(2){border:none}
+.layout{display:flex;flex-direction:column}
+aside,section{width:100%}
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+.choice{flex-wrap:wrap;justify-content:center;gap:2px;font-size:13px;padding:5px}
+.choice .num{display:none}.choice>span:nth-child(2){flex:none;text-align:center;width:100%}
+.flag{font-size:11px}.divider{margin-top:7px;padding-top:7px}.sub{margin:0 0 4px}
+#chart{overflow-x:auto}#chart svg{min-width:430px}
+.cardHead{gap:5px}
+}
+@media(max-width:410px){.picks{grid-template-columns:repeat(2,minmax(0,1fr))}nav{font-size:13px;gap:14px}.meta{gap:6px}.detail{padding:12px}.stat strong{font-size:19px}.stat span{font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="flex"><span class="mark">38</span><span class="brand">MSE 2049089 &nbsp; / &nbsp; <span data-i="tag"></span></span></div>
+  <nav><a data-i="source" href="https://github.com/Smart-turtle/squares-1-to-38/blob/main/prove38.py" target="_blank" rel="noreferrer"></a>
+  <a data-i="methods" href="https://github.com/Smart-turtle/squares-1-to-38/blob/main/REPLAY.md" target="_blank" rel="noreferrer"></a>
+  <button id="language" type="button">English</button></nav>
+</header>
+<main>
+  <div class="intro"><div><h1 data-i="title"></h1><p class="lead" data-i="lead"></p></div>
+    <div class="controls"><button class="primary" id="all" data-i="runAll"></button><button id="stop" data-i="stop" hidden></button></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><span data-i="complete"></span><strong id="done">0 / 10</strong></div>
+    <div class="stat"><span data-i="events"></span><strong id="events">0</strong></div>
+    <div class="stat"><span data-i="vectors"></span><strong id="vectors">0</strong></div>
+    <div class="stat"><span data-i="rejected"></span><strong id="rejected">0</strong></div>
+  </div>
+  <div class="status" id="state" role="status" aria-live="polite"><i></i><span id="message"></span></div>
+  <div class="layout">
+    <aside><p class="sub" data-i="branchGroup"></p><div class="picks" id="branches"></div>
+      <p class="sub divider" data-i="plainGroup"></p><div class="picks" id="plain"></div>
+      <p class="caption divider" data-i="asideInfo"></p>
+    </aside>
+    <section class="detail">
+      <div class="cardHead"><h2 id="choiceTitle"></h2><button id="one" data-i="single"></button></div>
+      <div class="meta" id="meta"></div>
+      <div class="trail" id="trail"></div>
+      <div class="result" id="verdict"></div>
+      <div id="switch"></div>
+      <div class="key"><span><i class="sw in"></i><span data-i="given"></span></span>
+        <span><i class="sw"></i><span data-i="computed"></span></span></div>
+      <div id="chart"></div>
+      <p class="caption" data-i="caption"></p>
+      <details id="digits" hidden><summary data-i="numbers"></summary><p class="mono wrap" id="numeric"></p></details>
+    </section>
+  </div>
+  <details class="note" id="customArea"><summary data-i="custom"></summary>
+    <p data-i="customHelp"></p>
+    <div class="controls"><input id="custom" type="text" maxlength="135" value="9, 12, 13, 20, 22, 24, 37" spellcheck="false"><button id="test" data-i="test"></button></div>
+    <p class="caption" id="customResult" role="status"></p>
+  </details>
+  <details class="note"><summary data-i="explain"></summary><p data-i="note1"></p><p data-i="note2"></p><p data-i="note3"></p><p class="mono wrap" id="hash"></p></details>
+  <noscript>请启用 JavaScript 与 WebAssembly。 / Enable JavaScript and WebAssembly.</noscript>
+</main>
+<footer><span data-i="offline"></span><a rel="noreferrer" target="_blank" href="https://github.com/Smart-turtle/squares-1-to-38/releases/tag/v1.0.0" data-i="allData"></a></footer>
+<script type="application/octet-stream" id="module38">AGFzbQEAAAABbgxgAABgDX9/f39/fn9/f35/f38Bf2AIf39+fn9/fn8Bf2AIf39+fn9/f38Bf2AEf39+fgF+YAV/f35+fwF/YAd/f35+f39/AX9gC39/fn5+f39+f39/AX9gA35/fgF/YAABf2AEf35+fwBgAX8AAxQTAAECAgMEBQMGBwcICQkJCQoKCwUDAQAVBgkBfwFBgIDAAAsHWAgGbWVtb3J5AgAMaW5pdGlhbGl6ZTEyAAAJY29sbGVjdDM4AAsHcGF0aHB0cgAMB2RhdGFwdHIADQhyZXN1bHQzOAAOB3N0YXRwdHIADwdzaGlmdDM4ABIKxj8TlgECA38BfkEAQgE3A4CAwIAAQZCAwIAAIQBBASEBAkADQCAAQXhqQQEgAWciAkEfc3QgAXNBA3QpA4CAwIAAIgNBICACa62GIAOENwMAIAFBAWoiAUGAgAJGDQEgAEEBIAFnIgJBH3N0IAFzQQN0KQOAgMCAACIDQSAgAmuthiADhDcDACABQQFqIQEgAEEQaiEADAALCwvUBQMCfwF+AX8jgICAgABB8A9rIg0kgICAgABBeyEOAkAgCVANACAJQgGDpw0AIARBAUgNACAJQv//////////D1YNACAHQfV+akH3fkkNACADKQMAIg9QDQAgCkEASA0AIAVCAVMNACAIQfV+akH2fkkNACAJeadBP3MgB0sNACAPIAlCf4WDQgBSDQAgDUEIakEAQeAP/AsAIA0gBTcDOCANIAE2AgQgDSAANgIAIA0gCTcDKCANIAY2AiAgDSADNgLsDyANIAQ2AugPIA0gBzYCDCANIAdBAXY2AhQgDSAINgIQIAggB2whBCAJIQUDQCAEIAV6pyIOIA5sayEEIAVCf3wgBYMiBVBFDQALIA0gBDYCGCANIAQgCmsiAzYCHEEAIQcgDyEFA0AgByAFeqdqIQcgBUJ/fCAFgyIFQgBSDQALQXohDiAIIAdrIhBBAEgNACADQQBIDQAgDUGAAWohASANQYADaiEAIA8hBQNAIAEgBXqnIg5BAnQiA2pBADYCACAAIANqIA42AgAgBUJ/fCAFgyIFUEUNAAsCQAJAIAZBgAFxRQ0AQXkhDiAIIAdHDQIgCiAPeiIFp08NAiANQn4gBYZCACAFQj9UGyAJgyIFNwMwIA1BACAPIA8gCYVBACAEIAUgD4NBARCCgICAACEODAELIA1BACAPIA8gCYUgECAEQgBBARCDgICAACEOCyALQgA3A0ggC0IANwNAIAsgDSkDeDcDOCALIA0pA2g3AzAgCyANKQNgNwMoIAsgDSkDWDcDICALIA0pA1A3AxggCyANKQNwNwMQIAsgDSkDSDcDCCALIA0pA0A3AwACQCAOQQFHDQBBgH4hBANAIAwgBGoiB0GAAmogDSAEaiIDQYADaikDADcCACAHQYgCaiADQYgDaikDADcCACAEQRBqIgQNAAsLIAIgDSgCCDYCAAsgDUHwD2okgICAgAAgDgv6DgYFfwF+BX8BfgR/An4CQAJAAkACQCADUEUNACABIQgMAQsgAEG0CWohCSAAQbAJaiEKIABBgAFqIQsgAEGAA2ohDAJAAkADQAJAIAJQRQ0AQQAPCwJAIAAoAgwgASACeiINpyIOaiIIayIPIAN5p0E/cyIQTg0AQQAPCwJAIAEgACgCFCIRTg0AIAggESAIIBFIGyABayAEbCAFIAAoAhxrTA0AQQAPC0EAIRIgBSAEIA5sayIFQQBIDQQCQCAALQAgQQRxRQ0AAkAgBEEBSA0AIAQgAyAAKQMwQn+Fg3oiE6ciEUkNACANIBNUIRQCQCABQQFIDQAgDSATWg0AIA5BAWohDiAKIAFBAnRqIRUgASEWA0AgFSgCACARSA0CIA4gEUkhFCAWQQJIDQEgFUF8aiEVIBZBf2ohFiAOIBFPIRcgDkEBaiEOIBdFDQALCyAUDQAgACAAKQN4QgF8NwN4QQAPCyANUA0AIAkgAUECdGohDgNAIA4gBDYCACAOQQRqIQ4gAUEBaiIBIAhIDQALCyAAIAApA0AiE0IBfDcDQAJAIBMgACkDOFMNAEECDwsgBiANiCIYUA0EAkACQCAMIAhBAnRqIhEoAgAgBGoiFUEASCISRQ0AQgAhGQwBCyADIRkgFUE+Sw0AIANCfyAVQQFqrYZCf4WDIRkLIAIgDYghDQJAIARBAUgNAEIAIBhCAYN9IAApAzCDQn8gBEEBaq2GQgAgBEE/SRuEIBmDIRkLIA1CfoMhAiAAKAIUIg4gCGsgDyAOIAhKIhYbIQFBACEOIAUgACgCHEEAIBYbayEWAkAgFUE/Sg0AIBmnQQJ0Qfj/D3EpA4CAwIAAIRMCQCAZQoCAfIMiDVANAANAIBMgDXlCP4UiBoYgE4QhE0IBIAaGIgYgDVIhDiAGIA2FIQ0gDg0ACwsCQAJAIBJFDQBCACETDAELIBVBPksNACATQn8gFUEBaq2GQn+FgyETCyAVIBN5p2pBQWohDgsCQCAOIAEgGSAChHqnIhIgASASSBtsIBZMDQAgACAAKQNIQgF8NwNIQQAPCwJAIAAtACFBAXFFDQAgACAIIAIgAyAVIBYgASAOEISAgIAADQAgACAAKQNwQgF8NwNwQQAPCwJAAkAgACAPIBggAxCFgICAACIGQgFWDQACQAJAIAanDgIBAAELIAApAzAgGYNCAFENAEEAIRcMAgsgACAAKQNgQgF8NwNgQQAPCyAGQgGDIg1QIRcgBEUNACANpw0AQQEhFyAEQQBIDQACQCAEQT5NDQBCACEZDAELQQEhF0J/IARBAWqthiAZgyEZCwJAIAAtACBBAnFFDQAgACAIIAIgAyAVEIaAgIAADQAgACAAKQNoQgF8NwNoQQAPCwJAIA9B5ABKDQBBACEOIAMhDQNAIA4gDXqnaiEOIA1Cf3wgDYMiDUIAUg0ACwJAIAAoAiAiBEEgcUUNACAAIAggAiADIAUgECAQIA4gEGsQh4CAgABFDQMgACgCICEECwJAQgEgEK2GIAOFIg1CAlQNACAEQcAAcUUNACAQQT8gDXmnayIPQQF0Tw0AIAAgCCACIAMgBSAPIA8gEGogDiAPaxCHgICAAEUNBCAAKAIgIQQLIARBGHFFDQAgACAIIAIgAyAVIAUgDhCIgICAAA0AIAAgACkDWEIBfDcDWEEADwsCQCAHIAAoAugPTg0AAkAgACgC7A8gB0EDdGopAwAiEyAZQn+Fg0IAUQ0AQQAPC0EAIRJBACEOAkAgE1AiAQ0AQQAhDiATIQ0DQCAOIA16p2ohDiANQn98IA2DIg1CAFINAAsLIA4gFUoNBUIAIAApAzAgE4MgFxsgBoQiBkIBUQ0FIBMhDQJAAkAgAUUNAEEAIQ4gAyEZDAELA0AgCyANeqciDkECdCIBaiAINgIAIBEgAWoiASABKAIAIA5qNgIAIA1Cf3wgDYMiDVBFDQALIBMgA4UhGSATIAKEIQJBACEOIBMhDQNAIA4gDXqnaiEOIA1Cf3wgDYMiDUIAUg0ACwsgB0EBaiEHIBUgDmshBCATIANRIQ4gGSEDIAghASAODQQMAQsLIAAgCCACIAMgGSAVIAUgBiAHIAEgFhCJgICAACESDAMLIAAgACkDUEIBfDcDUEEADwsgACAAKQNQQgF8NwNQQQAPC0EAIRIgByAAKALoD0gNAAJAIAggACgCFCIBTg0AIAggAWsgBGwgBWogACgCHGshBAJAIAJQDQAgAEGAA2ohEQNAAkAgCCACeqdqIg4gAU4NACARIA5BAnRqKAIAIA4gAWtsIARqIQQLIAJCf3wgAoMiAlBFDQALCyAEQX9MDQELIAAoAgwgCGsiCEE/Sg0AIAYgCK2IQgGDUA0AAkAgACgCCCAAKAIESA0AQQEPCyAAKAIAIQ5BACEIA0AgDiAIIAAoAghBlAFsamogACAIaiIBQYgBaigCADYCACAIQZABRg0CIA4gCCAAKAIIQZQBbGpqQQRqIAFBjAFqKAIANgIAIAhBCGohCAwACwsgEg8LIAAgACgCCEEBajYCCEEAC6YNBgV/AX4EfwF+BH8CfgJAAkACQAJAIANQRQ0AIAEhCAwBCyAAQbQJaiEJIABBsAlqIQogAEGAAWohCyAAQYADaiEMA0ACQCACUEUNAEEADwsCQCAAKAIMIAEgAnoiDaciDmoiCGsiDyADeadBP3MiEE4NAEEADwsCQCABIAAoAhQiEU4NACAIIBEgCCARSBsgAWsgBGwgBSAAKAIca0wNAEEADwtBACERIAUgBCAObGsiBUEASA0CAkAgAC0AIEEEcUUNAAJAIARBAUgNACAEIAMgACkDMEJ/hYN6IhKnIhNJDQAgDSASVCEUAkAgAUEBSA0AIA0gEloNACAOQQFqIREgCiABQQJ0aiEOIAEhFQNAIA4oAgAgE0gNAiARIBNJIRQgFUECSA0BIA5BfGohDiAVQX9qIRUgESATTyEWIBFBAWohESAWRQ0ACwsgFA0AIAAgACkDeEIBfDcDeEEADwsgDVANACAJIAFBAnRqIREDQCARIAQ2AgAgEUEEaiERIAFBAWoiASAISA0ACwsgACAAKQNAIhJCAXw3A0ACQCASIAApAzhTDQBBAg8LAkACQCAMIAhBAnRqIhMoAgAgBGoiDkEASCIVRQ0AQgAhFwwBCyADIRcgDkE+Sw0AIANCfyAOQQFqrYZCf4WDIRcLIAIgDYghDQJAIARBAUgNACAXQn8gBEEBaq2GQgAgBEE/SRuDIRcLIA1CfoMhAiAAKAIUIhEgCGsgDyARIAhKIgQbIQFBACERIAUgACgCHEEAIAQbayEEAkAgDkE/Sg0AIBenQQJ0Qfj/D3EpA4CAwIAAIRICQCAXQoCAfIMiDVANAANAIBIgDXlCP4UiGIYgEoQhEkIBIBiGIhggDVIhESAYIA2FIQ0gEQ0ACwsCQAJAIBVFDQBCACESDAELIA5BPksNACASQn8gDkEBaq2GQn+FgyESCyAOIBJ5p2pBQWohEQsCQCARIAEgFyAChHqnIhUgASAVSBtsIARMDQAgACAAKQNIQgF8NwNIQQAPCwJAAkACQAJAAkACQCAAKAIgIhVBgAJxRQ0AIAAgCCACIAMgDiAEIAEgERCEgICAAEUNASAAKAIgIRULAkAgFUECcUUNACAAIAggAiADIA4QhoCAgAANACAAIAApA2hCAXw3A2hBAA8LAkAgD0HkAEoNAEEAIREgAyENA0AgESANeqdqIREgDUJ/fCANgyINQgBSDQALAkAgACgCICIVQSBxRQ0AIAAgCCACIAMgBSAQIBAgESAQaxCHgICAAEUNAyAAKAIgIRULAkBCASAQrYYgA4UiDUICVA0AIBVBwABxRQ0AIBBBPyANeadrIg9BAXRPDQAgACAIIAIgAyAFIA8gDyAQaiARIA9rEIeAgIAARQ0EIAAoAiAhFQsgFUEYcUUNACAAIAggAiADIA4gBSAREIiAgIAADQAgACAAKQNYQgF8NwNYQQAPCwJAIAcgACgC6A9ODQACQCAAKALsDyAHQQN0aikDACISIBdCf4WDQgBRDQBBAA8LIBJQDQRBACERIBIhDQNAIBEgDXqnaiERIA1Cf3wgDYMiDVBFDQALIBIhDQJAIBEgDkwNAEEADwsDQCALIA16pyIRQQJ0IgFqIAg2AgAgEyABaiIBIAEoAgAgEWo2AgAgDUJ/fCANgyINUEUNAAsgEiADhSEYIBIgAoQhAkEAIREgEiENA0AgESANeqdqIREgDUJ/fCANgyINQgBSDQAMBgsLIAAgCCACIAMgFyAOIAUgBiAHIAEgBBCKgICAACERDAcLIAAgACkDcEIBfDcDcEEADwsgACAAKQNQQgF8NwNQQQAPCyAAIAApA1BCAXw3A1BBAA8LQQAhESADIRggDkEASA0DCyAHQQFqIQcgDiARayEEIBIgA1EhESAYIQMgCCEBIBFFDQALC0EAIREgByAAKALoD0gNAAJAIAggACgCFCITTg0AIAggE2sgBGwgBWogACgCHGshBAJAIAJQDQAgAEGAA2ohCwNAAkAgCCACeqdqIgEgE04NACALIAFBAnRqKAIAIAEgE2tsIARqIQQLIAJCf3wgAoMiAlBFDQALCyAEQX9MDQELAkAgACgCCCAAKAIESA0AQQEPCyAAKAIAIQhBACERA0AgCCARIAAoAghBlAFsamogACARaiIBQYgBaigCADYCACARQZABRg0CIAggESAAKAIIQZQBbGpqQQRqIAFBjAFqKAIANgIAIBFBCGohEQwACwsgEQ8LIAAgACgCCEEBajYCCEEAC8wDAwN/An4Ef0EBIQgCQCAGIAN6pyIJIAYgCUgbIgogAnqnTA0AIAOnQQJ0Qfj/D3EpA4CAwIAAIQsCQCADQoCAfIMiA1ANAANAIAsgA3lCP4UiDIYgC4QhC0IBIAyGIgwgA1IhBiAMIAOFIQMgBg0ACwtCfyAKrYZCf4VCfyAKQcAASRsgAoMhAyAAIAFBAnRqQYADaiENQQAhCQNAIANQIggNASADQn98IAODIgx6pyIGIAogBiAKSBsgA3qnIgZrIQEgBiAJayIOIAdsIQACQCANIAZBAnRqKAIAIglBP0oNACALIAmtiCIDp0EBcQ0AIAN6pyIPQcAAIAlrIhAgDyAQSRshDwJAAkAgCUEATg0AQgAhAwwBCyALIQMgCUE+Sw0AIAtCfyAJQQFqrYZCf4WDIQMLIAcgDyAHIA9KGyAObCAFTA0AIAcgCWogA3mnakFBaiABbCAAaiAFSg0CCyAFIABrIQVBACEHAkAgCSAEaiIEQT9KDQACQAJAIARBAE4NAEIAIQMMAQsgCyEDIARBPksNACALQn8gBEEBaq2GQn+FgyEDCyAEIAN5p2pBQWohBwsgDCEDIAYhCSAHIAFsIAVMDQALCyAIC/8BAgF/BH4jgICAgABBIGsiBCSAgICAAAJAAkAgAC0AIUECcQ0AIAIhBQwBC0IAIQUCQAJAIAApAzAgA4MiA1BFDQBCASEGQgAhBwwBC0IAIQdCASEGA0AgBEEQaiAGIAcgA3qnEJCAgIAAIAQpAxggB4QhByAEKQMQIAaEIQYgA0J/fCADgyIDUEUNAAsLIAJQDQBCACEFA0BCASACIgh6IgKGIQMCQCABIAKnIgBIDQACQCABIABrIgBB/wBKDQAgBCAGIAcgABCRgICAACAEKQMAQgGDUA0BCyADIAWEIQULIAMgCIUhAiADIAhSDQALCyAEQSBqJICAgIAAIAUL2QEDBX8BfgF/QQEhBQJAIAAoAgwiBiABa0HkAEoNACADUA0AIAAoAhAhB0EAIQgDQCADeadBP3MiCUEVSQ0BAkAgByAJayIHQX9KDQBBACEFIAYgASAIaiAJamsiB0EASA0CAkBCfyAHQQFqrYZCf4VCfyAHQT9JGyACgyIDUA0AIAAgAUECdGpBgANqIQcDQCAHIAN6p0ECdGooAgAgBGohBCADQn98IAODIgNQRQ0ACwsgBCAJTg8LQgEgCa2GIgogA1IhCyAKIAOFIQMgCSEIIAsNAAsLIAULkgQDA38EfgF/QQEhCAJAIAAoAgwgAWsiCSAFSA0AQT8gAnmnayAFSg0AIAkgBW0iCCAFbCEKQgEgBa0iC4YiDCADhSIDp0ECdEH4/w9xKQOAgMCAACENAkAgA0KAgHyDIgNQDQADQCANIAN5Qj+FIg6GIA2EIQ1CASAOhiIOIANSIQ8gDiADhSEDIA8NAAsLIAkgCmshCSAAKAIQIgogCGwhDwJAAkAgBUEBTg0AQgAhAwwBCyACIQMgBUE/Sw0AIAJCfyALhkJ/hYMhAwsgDyAGayEPQgEgCa2GIAOEIQMCQCAMIAKDUA0AIA8gACABQQJ0aiAFQQJ0akGAA2ooAgBrIQ8LIANCAYQhDCAAIAFBAnRqQYADaiEGA0AgBSEBIAwhAwJAIA9BAE4NAEEADwsgA3kiDKdBP3MhBQJAAkAgDyAHSA0AIA8gB2shAAwBCwJAIA9BP0sNACANIQ4CQCAPQT9GDQAgDUJ/IA9BAWqthkJ/hYMhDgsgDyAOeadqQUFqIQAMAQtBACEAIAcgD2siCEE/Sg0AQn8gCK2GIA2DeqcgCGshAAtBACEIIAAgBSABa2wgBGoiBEEASA0BQgEgBa2GIQ4gCkEAIAUgCUYbQQAgCRsgD2ohDwJAIAxCP1ENACAOIAKDUA0AIA8gBiAFQQJ0aigCAGshDwsgDiADhSEMIA4gA1INAAtBASEICyAIC58FAgN+B38gA6dBAnRB+P8PcSkDgIDAgAAhBwJAIANCgIB8gyIIUA0AA0AgByAIeUI/hSIJhiAHhCEHQgEgCYYiCSAIUiEKIAkgCIUhCCAKDQALCyADIANCAYaEQgeEIQkCQCAAKAIgIgpBEHFFIAYgBWoiCyAAKAIQQQNsTnIiBg0AIANQDQAgAyEIA0AgAyAIeoYgCYQhCSAIQn98IAiDIghCAFINAAsLIAAoAgwhDCAKQQhxIQ0gAkIBhCEIIAAgAUECdGpBgANqIQ4CQAJAAkAgBg0AQf4AIAN5p0EBdGshDwNAIAEgCHoiAqciCmohACAEIQYCQCACUA0AIA4gCkECdGooAgAhBgsgDCAAayEKAkAgDUUNACAKQT9KDQACQAJAIApBAE4NAEIAIQIMAQsgByECIApBPksNACAHQn8gCkEBaq2GQn+FgyECC0EAIRAgBSAKIAJ5p2pBQWogBmxrIgVBAEgNBAsCQCAMIABGDQACQAJAIApBAUcNACAGIQAMAQsgBkEBdCEAAkACQCAKQT9KDQACQEIBIAqthiICIAODUA0AIAAgCiAGIAogBkgbayEADAMLIAogD0oNASACIAmDUA0BDAILIAogD0wNAQsgBkEDbCEAC0EAIRAgCyAAayILQQBIDQQLIAhCf3wgCIMiCEIAUg0ADAILC0EBIRAgDUUNAQNAIAwgASAIeiIJpyIGamshCiAEIQACQCAJUA0AIA4gBkECdGooAgAhAAsCQCAKQT9KDQACQAJAIApBAE4NAEIAIQkMAQsgByEJIApBPksNACAHQn8gCkEBaq2GQn+FgyEJC0EAIRAgBSAKIAl5p2pBQWogAGxrIgVBAEgNAwsgCEJ/fCAIgyIIUEUNAAsLQQEhEAsgEAuUBAYDfwF+AX8BfgJ/BX4CQAJAIAdCAVENACAJIAJ6pyILIAkgC0gbIAVsIApKDQAgACABIAIgAyAFIAYgByAIQQFqEIKAgIAAIgwNAQsCQCAEUA0AIABBgAFqIQ0gB0IBgyEOIAAgAUECdGpBgANqIQ8DQCAEQn98IASDIRAgBHohBAJAIAdCAVINACAAKQMwIBBCASAEhoSDUA0CCwJAAkAgBSAEpyIRayIMQQBIIhJFDQBCACETDAELIBAhEyAMQT5LDQAgEEJ/IAxBAWqthkJ/hYMhEwtCASAEhiIUIAKEIRUCQAJAIAUgEUYNACAMQT9KDQAgE6dBAnRB+P8PcSkDgIDAgAAhFgJAIBNCgIB8gyIEUA0AA0AgFiAEeUI/hSIXhiAWhCEWQgEgF4YiFyAEUiELIBcgBIUhBCALDQALCwJAAkAgEkUNAEIAIRYMAQsgDEE+Sw0AIBZCfyAMQQFqrYZCf4WDIRYLIAwgFnmnakFBaiAJIBMgFYR6pyILIAkgC0gbbCAKSg0BCyAHIQQCQCAOUA0AQgAgFCAAKQMwIBSDUBsgB4QhBAsgDSARQQJ0IgtqIAE2AgAgDyALaiILIAsoAgAgEWo2AgAgACABIBUgFCADhSATIAwgBiAEIAggCSAKEImAgIAAIQwgCyALKAIAIBFrNgIAIAwNAwsgECEEIBBCAFINAAsLQQAhDAsgDAvAAwQEfwJ+An8EfgJAAkAgCSACeqciCyAJIAtIGyAFbCAKSg0AIAAgASACIAMgBSAGIAcgCEEBahCDgICAACIMDQELAkAgBFANACAAQYABaiENIAAgAUECdGpBgANqIQ4DQCAEQn98IASDIQ9CACEQAkAgBSAEeiIEpyIRayIMQQBIIhINACAPIRAgDEE+Sw0AIA9CfyAMQQFqrYZCf4WDIRALQgEgBIYiEyAChCEUAkACQCAFIBFGDQAgDEE/Sg0AIBCnQQJ0Qfj/D3EpA4CAwIAAIRUCQCAQQoCAfIMiBFANAANAIBUgBHlCP4UiFoYgFYQhFUIBIBaGIhYgBFIhCyAWIASFIQQgCw0ACwsCQAJAIBJFDQBCACEVDAELIAxBPksNACAVQn8gDEEBaq2GQn+FgyEVCyAMIBV5p2pBQWogCSAQIBSEeqciCyAJIAtIG2wgCkoNAQsgDSARQQJ0IgtqIAE2AgAgDiALaiILIAsoAgAgEWo2AgAgACABIBQgEyADhSAQIAwgBiAHIAggCSAKEIqAgIAAIQwgCyALKAIAIBFrNgIAIAwNAwsgDyEEIA9CAFINAAsLQQAhDAsgDAt6AQF/QQAgADcDgIDQgABBnX8hAwJAIAJCAVMNACAAUA0AIAFBWWpBWkkNAEHAgtCAAEGAAkHAqtKAAEGAgNCAACABIAJB/gdB/gYgAEL//wCDUBtBigFBigFC/P////8PQQ1B0KrSgABBoKvSgAAQgYCAgAAhAwsgAwsIAEGAgNCAAAsIAEHAgtCAAAsLAEEAKALAqtKAAAsIAEHQqtKAAAtRAQF+AkAgA0UNAAJAIANBP0oNACABQcAAIANrrYggAiADrSIEhoQhAiABIASGIQEMAQsgASADQUBqrYYhAkIAIQELIAAgATcDACAAIAI3AwgLUQEBfgJAIANFDQACQCADQT9KDQAgAkHAACADa62GIAEgA60iBIiEIQEgAiAEiCECDAELIAIgA0FAaq2IIQFCACECCyAAIAE3AwAgACACNwMIC7QBAQV+QQApA4iA0IAAIQFBACkDgIDQgAAhAgJAAkAgAA0AIAEhAyACIQQMAQsCQCAAQT9KDQAgAUHAACAAa60iA4YgAiAArSIFiIQhBCABIAWGIAIgA4iEIQMgASAFiCEBIAIgBYYhAgwBCyABIABBQGqtIgOIIQQgAiADhiEDQgAhAkIAIQELQQAgATcDqIDQgABBACAENwOggNCAAEEAIAM3A5iA0IAAQQAgAjcDkIDQgAAL</script>
+<script type="application/json" id="samples38">[{"path":[156766961664,65536,1048576,268435464,16384,67117056],"metrics":[3377620,878402,691228,683736,201887,46663,404582,223263,0,0],"n":1,"hash":"3c90ebfc983c17151c98986b85e6b6ce3550315c70062bdc57ca5c75fe290f6f"},{"path":[22017998848,2304,16777216,393220,0,34078720],"metrics":[171274,66284,38978,14962,863,1167,1952,189,0,0],"n":2,"hash":"3074643b8c7f28bd81bc6c8698fd934f88dde9b831314b2417329cfab4ab6dbc"},{"path":[3800039424,452,134217728,17179869184,137438953472],"metrics":[2763551,694124,402867,321143,92562,301307,349588,42159,0,0],"n":4,"hash":"db3cfb4f3d807d550692ad19a7365adcc207144824b9c4fa3b0dd08200b7bd21"},{"path":[3800039424,4228,67108872],"metrics":[762135,287997,205331,16143,2209,16897,13077,0,0,0],"n":1,"hash":"2fb4365e0957388fd39d87500c1a1bc7a117635698ee2f3431e6726a49732236"},{"path":[3800039424,4232,67108864],"metrics":[762136,287997,205331,16143,2209,16897,13077,1,0,0],"n":1,"hash":"78da272d4bd2781cbeedd6b0e9596cd30afeb9c8c4a36e53487ff4c64975d27d"},{"path":[378493992960,8388672,17179869184,2147487744,268436480,262160],"metrics":[2016326,536150,407264,215055,64158,140962,72811,124851,0,0],"n":1,"hash":"84683264406403336613165e36948ea9a923b3f87d0a48864526b18ae801cce8"},{"path":[137460986368],"metrics":[5001,2028,1333,5,0,0,0,2,0,0],"n":0,"hash":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},{"path":[277034435072],"metrics":[400065,194136,76876,25557,1970,0,7400,883,0,0],"n":0,"hash":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},{"path":[1124745728],"metrics":[1999894,976663,455081,23854,349,0,528,16137,0,0],"n":0,"hash":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"},{"path":[471991808],"metrics":[16013355,7213616,3610341,454263,13623,0,31160,506858,0,0],"n":0,"hash":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}]</script>
+<script type="text/plain" id="worker38">
+"use strict";
+const need=(ok,info)=>{if(!ok)throw new Error(info)};
+const sum=arr=>arr.reduce((a,b)=>a+b,0);
+const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const digest=async a=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",a)),
+  x=>x.toString(16).padStart(2,"0")).join("");
+function sides(mask) {
+  return Array.from({length:37},(_,i)=>i+2).filter(s=>Math.floor(mask/(2**s))%2);
+}
+function prefix(path){
+  const starts=Array(37).fill(null);
+  let t=0;
+  for(const mask of path){
+    need(Number.isSafeInteger(mask)&&mask>=0&&mask<2**39&&mask%4===0&&t<138,"group");
+    for(const s of sides(mask)){
+      need(starts[s-2]===null&&t+s<=138,"side");
+      starts[s-2]=t;
+    }
+    t=Math.min(...starts.map((x,i)=>x!==null&&x+i+2>t?x+i+2:Infinity));
+  }
+  return {starts,next:t};
+}
+function full(v){
+  let waste=0;
+  const sections=new Map();
+  for(let j=0;j<138;j++){
+    const active=v.flatMap((x,i)=>x<=j&&j<x+i+2?[i+2]:[]);
+    const gap=138-sum(active);
+    need(gap>=0,"capacity");
+    waste+=gap;
+    let margin=(j<69?13:26)-waste;
+    need(margin>=0,"budget");
+    const keep=active.filter(s=>s*(j+1-v[s-2])>margin);
+    if(sum(keep)===138&&!sections.has(keep.join()))sections.set(keep.join(),{j,keep});
+  }
+  need(waste===26,"area");
+  return [...sections.values()];
+}
+// A necessary condition for a vertical tiling of all forced sections.
+// All domains start with every subset sum of the other sides below it.
+function contradiction(v) {
+  const cols=full(v), D=new Map();
+  for(const {keep} of cols)for(const s of keep){
+    let sums=new Set([0]);
+    for(const r of keep)if(s!==r)for(const h of [...sums])sums.add(h+r);
+    if(D.has(s))sums=new Set([...sums].filter(h=>D.get(s).has(h)));
+    D.set(s,sums);
+  }
+  if(D.has(14)) D.set(14,new Set([...D.get(14)].filter(h=>h<=62)));
+  let changed=true;
+  while(changed){
+    changed=false;
+    for(const {j,keep} of cols)for(const s of keep){
+      const top=new Set([138]),bottom=new Set([0]);
+      for(const r of keep)if(s!==r)for(const h of D.get(r)){top.add(h);bottom.add(h+r)}
+      for(const h of D.get(s))if(!bottom.has(h)||!top.has(h+s)){
+        D.get(s).delete(h);changed=true;
+      }
+      if(!D.get(s).size)return {square:s,column:j,full:cols.map(c=>c.j)};
+    }
+  }
+  return null;
+}
+function shifts(x,words){
+  const max=(1n<<128n)-1n,mask=(1n<<64n)-1n;
+  let count=0;
+  for(let i=0;i<130;i++){
+    const n=i===129?max:(i===128?0x35a71b9fe3d7c05af7b39ae1046a12f1n:1n<<BigInt(i));
+    words[0]=n&mask; words[1]=n>>64n;
+    for(let k=0;k<128;k++){
+      x.shift38(k);
+      need((words[2]+(words[3]<<64n))===((n<<BigInt(k))&max),"left shift");
+      need((words[4]+(words[5]<<64n))===(n>>BigInt(k)),"right shift");
+      count++;
+    }
+  }
+  return count;
+}
+const cmp=(a,b)=>{for(let i=0;i<a.length;i++)if(a[i]!==b[i])return a[i]-b[i];return 0};
+async function run(job,report){
+  const bytes=Uint8Array.from(atob(job.bytes),s=>s.charCodeAt(0));
+  need(await digest(bytes)===job.hash,"module SHA-256");
+  const mod=await WebAssembly.compile(bytes);
+  need(WebAssembly.Module.imports(mod).length===0,"imports");
+  const x=(await WebAssembly.instantiate(mod)).exports;
+  x.initialize12();
+  const words=new BigUint64Array(x.memory.buffer,x.pathptr(),40);
+  const count=shifts(x,words);
+  report({kind:"ready",count});
+  for(const {index,example} of job.todo){
+    const {path}=example, first=sides(path[0]), a=Math.min(...first),g=138-sum(first);
+    need(first.length>0&&g>=0&&a*g<=13&&path.length<=38,"root");
+    const {starts:start,next}=prefix(path);
+    words.fill(0n);words.set(path.map(BigInt));
+    report({kind:"running",index});
+    const begin=performance.now();
+    const code=x.collect38(words[0],path.length,BigInt(job.limit));
+    const metrics=Array.from(new BigInt64Array(x.memory.buffer,x.statptr(),10),Number);
+    if(code===2){
+      need(metrics[0]===job.limit+1,"counter");
+      report({kind:"incomplete",index,limit:job.limit});
+      continue;
+    }
+    need(code===0,"search "+code);
+    const n=x.result38();
+    need(n>=0&&n<=256,"count");
+    const rows=new Int32Array(x.memory.buffer,x.dataptr(),37*n);
+    const list=Array.from({length:n},(_,k)=>Array.from(rows.slice(37*k,37*k+37))).sort(cmp);
+    const overlaps=[];
+    for(let k=0;k<n;k++){
+      const v=list[k];
+      need(!k||cmp(v,list[k-1])!==0,"duplicate");
+      need(v.every((z,i)=>z>=0&&z<=136-i&&(start[i]===null?z>=next:z===start[i])),"start");
+      const reason=contradiction(v);
+      need(reason!==null,"unresolved vector");
+      overlaps.push(reason);
+    }
+    const hash=await digest(new Uint8Array(list.flat()));
+    if(example.metrics){
+      need(equal(metrics,example.metrics),"counters");
+      need(n===example.n&&hash===example.hash,"outputs");
+    }
+    report({kind:"done",index,metrics,list,hash,overlaps,ms:performance.now()-begin});
+  }
+  report({kind:"finished"});
+}
+self.onmessage=e=>run(e.data,d=>self.postMessage(d)).catch(err=>self.postMessage({kind:"error",message:err.message}));
+
+</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const labels={
+ tag:["局部复算","Partial replay"],source:["搜索源码","Source"],methods:["方法","Method"],
+ title:["在浏览器里重跑装填搜索","Replay the square packing search"],
+ lead:["边长 2 至 38 的方块能否装入 138？从下列开头继续搜索，算出横坐标，再检查是否存在相容的纵坐标。这里选取了十项样例，整题仍需全量穷举。","Can squares of sides 2 through 38 fit in side 138? Compute horizontal starts and test the possible heights. These ten examples cover part of the full enumeration."],
+ runAll:["运行全部 10 项","Run all 10"],stop:["停止","Stop"],complete:["完成样例","Cases completed"],events:["搜索事件","Search events"],vectors:["得到的向量","Vectors found"],rejected:["几何矛盾","Contradictions"],
+ branchGroup:["给定开头 · 继续搜索","Fixed prefix · continue search"],plainGroup:["只给首组 · 搜整棵子树","Single root · whole subtree"],
+ asideInfo:["上方数字是已完成样例的合计。分支名中的数字是首组的最小边长。点选一项查看输入和结果。","Totals include completed examples only. The first number in a branch name is its minimum initial side. Select a case to inspect it."],
+ single:["只运行本项","Run this case"],given:["输入的起点","Fixed starts"],computed:["计算的起点","Computed starts"],
+ caption:["横轴是列号。纵轴是边长，每条线段表示一块的横向投影，不代表真实高度。","The horizontal axis shows columns. Each bar is a horizontal projection on a line labelled by its side length. The vertical axis does not represent a placement."],
+ numbers:["查看数值、强制满列与输出摘要","Inspect starts, forced columns and output digest"],
+ custom:["自己选一个首组","Try your own initial set"],
+ customHelp:["输入互不重复的边长，用逗号或空格隔开。用 138 减去所选边长之和得到初始空隙。空隙乘最小边长须介于 0 与 13。最多计算两千万次事件，达到上限会报告未完成。","List distinct sides separated by spaces or commas. Subtract the sum from 138 to find the initial gap. The gap times the smallest side must be between 0 and 13. The run stops after 20 million events and reports incomplete if necessary."],
+ test:["试算","Try set"],explain:["复算范围与算法","Scope and algorithm"],
+ note1:["六条路径固定前三至六组起点，再枚举余下方块。四个对照只指定首组。程序从这些整数开始运算，页面中没有存放十个完整输出向量。","Six examples fix three to six starting groups and enumerate the remaining squares. Four controls specify just the initial set. The page stores no complete output vector."],
+ note2:["对每个向量，逐列计算空格，找出真实排布中必须满高的列。先用同列其余边长的子集和限制底部高度，再删除与上下邻块无法接合的高度。对满列的上下次序可作整体反射，因此 14 号块的底部高度可限制为至多 62。某一块无高度可选即有矛盾。","For each vector, use the running vacancy count to find columns forced to be full in a packing. Subset sums of other sides give possible bottom heights. Discard heights without the required neighbours. Reflecting the vertical orders allows the bottom of side 14 to be at most 62. An empty domain gives a contradiction."],
+ note3:["每次运行先核对程序摘要，再检查 16,640 组双向移位。样例逐项核对搜索计数和向量摘要。下方是可复编模块的 SHA-256。","Each run checks the module digest and 16,640 pairs of shifts. The examples compare all counters and a digest of the newly computed vectors. The SHA-256 of the rebuildable module follows."],
+ offline:["离线计算 · 只在点击链接时访问外部网站","Runs offline · external links open only on request"],allData:["下载完整计算记录","Full search records"],
+ idle:["选择样例，或一起运行。所有计算都在本机完成。","Select an example or run them all. Computation stays on this device."],
+ loading:["正在校验模块与移位运算…","Checking the module and shifts…"],
+ pending:["待运行","Ready"],running:["计算中","Running"],ok:["吻合","Match"],partial:["未完成","Incomplete"],
+ stopped:["已停止。未完成项不计入上方合计。","Stopped. Unfinished cases are excluded from the totals."],
+ fail:["核验失败。请检查浏览器是否支持 WebAssembly 和 Web Crypto。","Check failed. This page requires WebAssembly and Web Crypto."],
+ finished:["已复算选中样例。计数、向量摘要和几何检验均吻合。","Selected examples passed the counter, vector and geometry checks."],
+ branch:["分支","Branch"],root:["首组","Root"],mask:["编号","Mask"],fixed:["已给定","Fixed"],squares:["块","squares"],elapsed:["耗时","Elapsed"],
+ ready:["下图只显示给定的起点。运行后将显示计算结果。","Only fixed starts are shown. Run the case to compute the rest."],
+ noOutput:["这一首组的全部分支已搜完，没有完整向量。","Search exhausted under this root. No complete vector survived."],
+ vector:["向量","Vector"],columns:["强制满列","Forced columns"],starts:["2 至 38 号块起点","Starts for sides 2 through 38"],
+ counters:["全部计数器","All counters"],times:["次事件","events"],empty:["空组","empty"],
+ invalid:["输入不符合首组条件。每个边长须为 2 至 38 的不同整数。","Invalid initial set. Use distinct integer sides from 2 through 38 and check the gap."],
+ limit:["达到两千万次事件上限，搜索未完成。无法由此判断该首组是否有解。","The 20-million-event limit was reached. Search incomplete. No conclusion for this root."],
+ trial:["此项单独计算，不计入上方合计。","This test is separate from the totals above."],
+ chart:["每块的横向投影，按边长从大到小排列","Horizontal projections by decreasing side length"],
+ startAt:["列","Column"],resetLabel:["首组边长列表","List of initial side lengths"]
+};
+const hash="d3bf2b4b17b33346060df154c7a924f868656c6b904c34c4463018fcfa6df153", samples=JSON.parse($("samples38").textContent);
+const counts=Array(samples.length).fill(null);
+const names=["17","21","23 A","23 B","23 C","29","9 A","9 B","9 C","9 D"];
+const fmt=n=>n.toLocaleString("en-US"),sum=xs=>xs.reduce((a,b)=>a+b,0);
+let en=false,index=0,selected=0,worker=null,active=-1,runMode="",state=["idle",""],customState=null;
+const tr=k=>labels[k][Number(en)];
+function sides(mask){return Array.from({length:37},(_,i)=>i+2).filter(s=>Math.floor(mask/2**s)%2)}
+function nameOf(i){return (i<6?tr("branch"):tr("root"))+" "+names[i]}
+function header(){
+  document.documentElement.lang=en?"en":"zh-CN";
+  $("language").textContent=en?"中文":"English";
+  $("custom").ariaLabel=tr("resetLabel");
+  for(const el of document.querySelectorAll("[data-i]"))el.textContent=tr(el.dataset.i);
+  $("hash").textContent=hash;
+}
+function totals(){
+  const valid=counts.filter(r=>r&&r.kind==="done");
+  $("done").textContent=valid.length+" / 10";
+  $("events").textContent=fmt(sum(valid.map(r=>r.metrics[0])));
+  $("vectors").textContent=fmt(sum(valid.map(r=>r.list.length)));
+  $("rejected").textContent=fmt(sum(valid.map(r=>r.overlaps.length)));
+  $("all").disabled=$("one").disabled=$("test").disabled=$("custom").disabled=!!worker;
+  $("stop").hidden=!worker;
+  $("state").dataset.kind=state[1];
+  $("message").textContent=tr(state[0])+(state[2]?"  "+state[2]:"");
+}
+function buttons(){
+  $("branches").replaceChildren();$("plain").replaceChildren();
+  samples.forEach((item,i)=>{
+    const btn=document.createElement("button");
+    btn.className="choice";btn.dataset.k=i;
+    const flag=i===active?"running":!counts[i]?"pending":counts[i].kind==="done"?"ok":"partial";
+    btn.setAttribute("aria-pressed",String(index===i));
+    btn.innerHTML='<span class="num">'+String(i+1).padStart(2,"0")+'</span><span>'+nameOf(i)+'</span><span class="flag '+(flag==="ok"?"ok":flag==="partial"?"warn":"")+'">'+tr(flag)+'</span>';
+    btn.onclick=()=>{index=i;selected=0;buttons();draw();document.querySelector('[data-k="'+i+'"]').focus({preventScroll:true})};
+    $(i<6?"branches":"plain").append(btn);
+  });
+}
+function inputs(path){
+  let t=0;const z=Array(37).fill(null);
+  $("trail").replaceChildren();
+  for(const mask of path){
+    const group=sides(mask);
+    const chip=document.createElement("span");chip.className="chip";
+    chip.innerHTML="<b>x="+t+"</b>"+(group.join(" · ")||tr("empty"));
+    $("trail").append(chip);
+    for(const s of group)z[s-2]=t;
+    t=Math.min(...z.map((x,i)=>x!==null&&x+i+2>t?x+i+2:Infinity));
+  }
+  return z;
+}
+function diagram(start,v){
+  const scale=4.4,x0=28,h=9.15;
+  let a='<svg viewBox="0 0 654 372" role="img" aria-label="'+tr("chart")+'" xmlns="http://www.w3.org/2000/svg">';
+  a+='<rect x="28" y="22" width="607.2" height="339" rx="3" fill="#edf2eb"/>';
+  for(const k of [0,23,46,69,92,115,138]){
+    const x=x0+scale*k;
+    a+='<path d="M '+x+' 22 V 361" stroke="'+(k===69?"#839a8e":"#cdd7ce")+'" stroke-dasharray="'+(k===69?"4 3":"none")+'"/><text x="'+x+'" y="15" fill="#486159" text-anchor="middle" font-size="12">'+k+"</text>";
+  }
+  for(let s=38;s>=2;s--){
+    const t=v[s-2],y=22+(38-s)*h;
+    if(s===38||s===2||s%5===0)a+='<text x="20" y="'+(y+8)+'" text-anchor="end" font-size="11.5" fill="#486159">'+s+"</text>";
+    if(t!==null)a+='<rect x="'+(x0+t*scale)+'" y="'+(y+.9)+'" width="'+(scale*s)+'" height="7.35" rx="1.6" fill="'+(start[s-2]===null?"#08755f":"#b56129")+'"><title>'+s+' · ['+t+', '+(t+s)+')</title></rect>';
+  }
+  $("chart").innerHTML=a+"</svg>";
+}
+function reasonText(r){
+  return en?"Side "+r.square+" has no height left after checking column "+r.column+"."
+    :"核对列号 "+r.column+" 后，"+r.square+" 号块已无可用高度。";
+}
+function draw(){
+  const path=samples[index].path, start=inputs(path);
+  const rec=counts[index],ok=rec&&rec.kind==="done";
+  const meta=[tr("mask")+" "+path[0],tr("fixed")+" "+start.filter(x=>x!==null).length+" "+tr("squares")];
+  if(ok)meta.push(fmt(rec.metrics[0])+" "+tr("times"),tr("elapsed")+" "+(rec.ms/1000).toFixed(3)+" s");
+  $("choiceTitle").textContent=nameOf(index);
+  $("meta").innerHTML=meta.map(info=>"<span>"+info+"</span>").join("");
+  $("switch").replaceChildren();
+  $("verdict").className="result"+(ok?" good":rec?" warning":"");
+  $("digits").hidden=!ok;
+  if(!ok){
+    $("verdict").textContent=tr(index===active?"running":rec?"limit":"ready");
+    diagram(start,start);return;
+  }
+  if(selected>=rec.list.length)selected=0;
+  const v=rec.list[selected], reason=rec.overlaps[selected];
+  if(rec.list.length>1)rec.list.forEach((_,j)=>{
+    const b=document.createElement("button");
+    b.className="tab";b.textContent=tr("vector")+" "+(j+1);
+    b.setAttribute("aria-pressed",String(j===selected));
+    b.onclick=()=>{selected=j;draw();$("switch").children[j].focus({preventScroll:true})};
+    $("switch").append(b);
+  });
+  $("verdict").textContent=v?reasonText(reason):tr("noOutput");
+  const lines=v?[tr("starts")+"\n"+v.join(" "),tr("columns")+"\n"+reason.full.join(" ")]:[];
+  lines.push(tr("counters")+"\n"+rec.metrics.join(" "),"SHA-256\n"+rec.hash);
+  $("numeric").textContent=lines.join("\n\n");
+  diagram(start,v||start);
+}
+function showCustom(){
+  const t=$("customResult"),c=customState;
+  if(!c){t.textContent=tr("trial");return}
+  if(c.text){t.textContent=tr(c.text);return}
+  let result=c.kind==="incomplete"?tr("limit"):fmt(c.metrics[0])+" "+tr("times")+" · "+
+    (c.list.length?(tr("vectors")+" "+c.list.length+". "+c.overlaps.map(reasonText).join(" ")):tr("noOutput"));
+  t.textContent=result+" "+tr("trial");
+}
+function refresh(){header();totals();buttons();draw();showCustom()}
+function release(){
+  if(worker)worker.terminate();
+  worker=null;active=-1;runMode="";
+}
+function cancel(){
+  if(runMode==="custom")customState={text:"stopped"};
+  release();state=["stopped","warning"];refresh();
+}
+function problem(msg){
+  if(runMode==="custom")customState={text:"fail"};
+  release();state=["fail","warning",String(msg).slice(0,150)];refresh();
+}
+function execute(todo,mode){
+  if(worker)return;
+  runMode=mode;
+  if(mode==="custom")customState={text:"running"};
+  else for(const row of todo)counts[row.index]=null;
+  selected=0;state=["loading","busy"];
+  try{
+    const href=URL.createObjectURL(new Blob([$("worker38").textContent],{type:"text/javascript"}));
+    const w=new Worker(href);
+    URL.revokeObjectURL(href);
+    worker=w;
+    w.onerror=e=>{if(w===worker)problem(e.message)};
+    let partial=false;
+    w.onmessage=e=>{
+      if(w!==worker)return;
+      const data=e.data;
+      if(data.kind==="error"){problem(data.message);return}
+      if(data.kind==="running"){
+        active=data.index;state=["running","busy",active<0?"":nameOf(active)];
+        totals();buttons();draw();
+      }
+      if(data.kind==="incomplete"||data.kind==="done"){
+        if(data.kind==="incomplete")partial=true;
+        if(data.index<0)customState=data;
+        else counts[data.index]=data;
+        active=-1;totals();buttons();draw();showCustom();
+      }
+      if(data.kind==="finished"){
+        release();
+        state=partial?["limit","warning"]:mode==="custom"?["trial","ok"]:["finished","ok"];
+        refresh();
+      }
+    };
+    w.postMessage({bytes:$("module38").textContent,hash,limit:20000000,todo});
+    refresh();
+  }catch(e){problem(e.message)}
+}
+$("all").onclick=()=>execute(samples.map((example,i)=>({example,index:i})),"all");
+$("one").onclick=()=>execute([{index,example:samples[index]}],"one");
+$("stop").onclick=cancel;
+$("language").onclick=()=>{en=!en;if(active>=0)state[2]=nameOf(active);refresh()};
+$("custom").oninput=()=>{customState=null;showCustom()};
+$("test").onclick=()=>{
+  const raw=$("custom").value.trim().split(/[\s,，、]+/);
+  const sides=raw.map(Number),gap=138-sum(sides);
+  if(!raw.every(x=>/^[0-9]{1,2}$/.test(x))||!sides.every(s=>s>=2&&s<=38)||
+    new Set(sides).size!==sides.length||gap<0||gap*Math.min(...sides)>13){
+    customState={text:"invalid"};showCustom();return;
+  }
+  const mask=sum(sides.map(s=>2**s));
+  execute([{index:-1,example:{path:[mask]}}],"custom");
+};
+$("custom").onkeydown=e=>{if(e.key==="Enter")$("test").click()};
+refresh();
+
+</script>
+</body>
+</html>

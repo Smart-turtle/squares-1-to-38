@@ -8,6 +8,12 @@
 
 **中文**　允许实坐标和边界接触，方块各边与容器平行。计算机辅助证明给出最小边长 139。可先读[中文论文](paper/Squares38-ZH.pdf)、[搜索源码复核](搜索代码复核.md)和[手算排除](人工复核.md)。Lean 已检查若干独立部分，全量覆盖仍依靠外部穷举。此稿供公开复核，尚未经同行评审。[798 个文件的独立存档](https://archive.softwareheritage.org/swh:1:dir:b8cad9a01a2f5b908386c3e845f698cd368e7fd4)可[离线核对](ARCHIVE.md#怎样核验存档)。另见[解除底边固定后的变化](解除底边固定.md)及[逐项检查记录](records/checkDelay.log)。
 
+## Recompute ten examples in a browser
+
+[Download the offline search page](https://github.com/Smart-turtle/squares-1-to-38/raw/refs/heads/main/replay38.html) and open it locally. **Run all 10** performs 28,271,357 search events. Six selected prefixes lead to the ten listed vectors and four complete small subtrees yield none. The page checks vertical contradictions and can try your own initial set. See [what is fixed and how to rebuild it](REPLAY.md). These examples cover only part of the search.
+
+[下载局部复算页](replay38.html)，打开后点“运行全部 10 项”。浏览器会从给定的开头重新搜索，算出十个向量并检查矛盾。可[自选首组或重新编译](REPLAY.md#在浏览器中复算)。样例只覆盖完整搜索的一部分。
+
 ## Check the records in a browser
 
 Download [review38.html](review38.html) and open it locally. It rechecks the construction, initial counts and ten listed contradictions without installing software. To check all 30,615 blocks, select the unextracted [release ZIP](https://github.com/Smart-turtle/squares-1-to-38/releases/download/v1.0.0/MSE-2049089-grid-1218-unified.zip) on that page. Files stay on your device. This verifies saved observations. Running the full search is a separate step. See [what the browser checks](REVIEW.md).
