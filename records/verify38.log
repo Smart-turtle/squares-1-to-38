@@ -1,0 +1,29 @@
+Checking checkArchive38
+Checking checkRetries38
+Checking checkResults
+Checking checkCensus38
+Checking checkGeometry38
+Checking checkPaper38
+Checking quick38
+Checking checkHand
+Checking prefixProof
+Checking touch38
+Checking checkGeneric38
+Checking checkLow38
+Checking checkSmallRun38
+Checking checkDelay
+Checking checkSplit38
+Checking checkPredicates38
+Checking checkRecursion38
+Checking checkFirst38
+Checking checkSecond38
+Checking checkSmall38
+Checking checkSmallSecond38
+Checking checkPinned
+Checking checkStrip38
+Completed 23 checks. All requested comparisons matched.
+Construction and ten listed projections checked.
+Read 37 layers and resolved cutoffs for both runs. Matched 9,700,595 projection counters and ten vectors.
+Compiled and checked pruning rules, small instances, early decisions and strip cases.
+This review does not compile Lean or establish that no projection is missing.
+For a fresh exhaustive search see README.md, Reproduce the results.

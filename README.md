@@ -8,6 +8,12 @@
 
 **中文**　允许实坐标和边界接触，方块各边与容器平行。计算机辅助证明给出最小边长 139。可先读[中文论文](paper/Squares38-ZH.pdf)、[搜索源码复核](搜索代码复核.md)和[手算排除](人工复核.md)。Lean 已检查若干独立部分，全量覆盖仍依靠外部穷举。此稿供公开复核，尚未经同行评审。[798 个文件的独立存档](https://archive.softwareheritage.org/swh:1:dir:b8cad9a01a2f5b908386c3e845f698cd368e7fd4)可[离线核对](ARCHIVE.md#怎样核验存档)。另见[解除底边固定后的变化](解除底边固定.md)及[逐项检查记录](records/checkDelay.log)。
 
+## Start a review
+
+Run `python -I -S -B -X utf8 verify38.py` from this checkout. The [review guide](VERIFY.md) describes the 11 local checks, 15 checks with the ZIP and 23 with the ZIP and a C++ compiler. The [full search](#reproduce-the-results) is a separate command and requires many CPU-hours.
+
+在本仓库目录运行 `python -I -S -B -X utf8 verify38.py`，可直接核对构造、表格、矛盾和首组计数等 11 项内容。更多选项见[复核步骤](VERIFY.md#复核步骤)。全部 23 项检查也不代替完整穷举。
+
 ## Check the printed tables directly
 
 Run `python -I -S -B -X utf8 checkPaper38.py` to read the five tables in [main.tex](paper/main.tex), recompute the arithmetic and compare the data with the saved records. The [output](records/checkPaper38.log) includes 23 bottom chains and all 19 interval exchanges. For a self-contained test, copy just [checkPaper38.py](checkPaper38.py) and the TeX file into an empty directory and run the following command.
@@ -193,6 +199,6 @@ Download and open the self-contained HTML files locally to [inspect 139](figures
 
 ## Context
 
-[Ed Pegg's question](https://math.stackexchange.com/questions/2049089) asks about the 138 case. [OEIS A005842](https://oeis.org/A005842) already gives the candidate 139. [Erich Friedman](https://erich-friedman.github.io/mathmagic/1099.html) gives the upper bound, and [Dósa, Lángi and Tuza, §1](https://arxiv.org/html/2601.16535v1#S1) list 38 among the cases whose tightness was unresolved. [Vol Case](https://volcase.com/articles/research-square-packing-38-squares) gives related partial layouts. The new mathematical claim to examine here is the exclusion of 138 in the axis-parallel model. No priority claim is made.
+[Ed Pegg's question](https://math.stackexchange.com/questions/2049089) asks about the 138 case. [OEIS A005842](https://oeis.org/A005842) already gives the candidate 139. [Erich Friedman](https://erich-friedman.github.io/mathmagic/1099.html) gives the upper bound, and [Dósa, Lángi and Tuza, §1](https://arxiv.org/html/2601.16535v3#S1) list 38 among the cases whose tightness was unresolved. [Vol Case](https://volcase.com/articles/research-square-packing-38-squares) gives related partial layouts. The new mathematical claim to examine here is the exclusion of 138 in the axis-parallel model. No priority claim is made.
 
 To report a discrepancy, please include the program hash, compiler and platform, root mask or range, and the first divergent count or vector.
