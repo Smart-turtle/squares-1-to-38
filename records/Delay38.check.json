@@ -1,0 +1,19 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "options": [
+    "--trust=0",
+    "-j2",
+    "-M5900",
+    "-o",
+    "Delay38.olean",
+    "Delay38.lean"
+  ],
+  "source": "a63ba5290b1fdd895299c1f990145a4fa88dc7d406120081df60d87145f40446",
+  "output": "7e53ac61e04c6e34aace910298aa45ecb41d3da08c964374f5c33fe8b78f0034",
+  "seconds": 40.51,
+  "exit_code": 0,
+  "source_files": 1,
+  "isolated": true,
+  "theorems": 81
+}

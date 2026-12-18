@@ -1,0 +1,19 @@
+Saved source and Lean axiom reports match 81
+Root 156766961664 a 17 D(69) 11 chains 6 restorations 1
+Root 22017998848 a 21 D(69) 6 chains 2 restorations 4
+Root 22017998848 a 21 D(69) 6 chains 2 restorations 4
+Root 3800039424 a 23 D(69) 6 chains 2 restorations 14
+Root 3800039424 a 23 D(69) 6 chains 2 restorations 12
+Root 3800039424 a 23 D(69) 6 chains 2 restorations 18
+Root 3800039424 a 23 D(69) 6 chains 2 restorations 16
+Root 3800039424 a 23 D(69) 12 chains 2 restorations 10
+Root 3800039424 a 23 D(69) 12 chains 2 restorations 14
+Root 378493992960 a 29 D(69) 8 chains 1 restorations 2
+Ten rows, 23 bottom chains, 95 pairs, 77 different restorations, 34 with the endpoint property.
+Small boards {'boards': 105, 'large shifts': 10, 'pairs': 2479, 'schedules': 601, 'strict': 1878}
+Full initial sets with minimum at least 14 3937
+Ordered pairs of wall sets with one common side 2588326
+Pairs with a bottom member of side at most 26 2562618
+Largest initial minimum 30 or 23 with that member
+Variable-capacity controls attain four large shifts and a second start at 82.
+Only local tests and the given rows were checked. No global coverage claim.

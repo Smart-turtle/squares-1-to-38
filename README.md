@@ -6,7 +6,7 @@
 
 **Status.** Research manuscript for independent review. The exclusion of 138 uses external exhaustive computation. Lean checks individual mathematical results, including the construction and terminal exclusions. A kernel proof of the entire enumeration is still missing. This project has no peer-review or formal-judge acceptance to report. OpenAI Codex assisted substantially with the mathematics, programming, verification and writing.
 
-**中文**　允许实坐标和边界接触，方块各边与容器平行。计算机辅助证明给出最小边长 139。可先读[中文论文](paper/Squares38-ZH.pdf)、[搜索源码复核](搜索代码复核.md)和[手算排除](人工复核.md)。Lean 已检查若干独立部分，全量覆盖仍依靠外部穷举。此稿供公开复核，尚未经同行评审。
+**中文**　允许实坐标和边界接触，方块各边与容器平行。计算机辅助证明给出最小边长 139。可先读[中文论文](paper/Squares38-ZH.pdf)、[搜索源码复核](搜索代码复核.md)和[手算排除](人工复核.md)。Lean 已检查若干独立部分，全量覆盖仍依靠外部穷举。此稿供公开复核，尚未经同行评审。新增[解除底边固定后的变化](解除底边固定.md)及[逐项检查记录](records/checkDelay.log)。
 
 ## What remains after projection
 
@@ -74,6 +74,7 @@ Each file in [lean](lean) stands on its own in a Lean 4.33.1 project with matchi
 - [PackingBounds38.lean](lean/PackingBounds38.lean) verifies the construction in 139, rounding and results for smaller sets of squares.
 - [Ten38.lean](lean/Ten38.lean) excludes the ten listed vectors by full-column contacts.
 - [Head38.lean](lean/Head38.lean) shows that a packing in 138 would require a sixth minimal prefix. The bound of five is an explicit premise in its final implication.
+- [Delay38.lean](lean/Delay38.lean) proves the local movement bounds, the invariance of the first 69 columns when releasing the chain, and a split of the remaining coverage problem. See the [derivation and extra tests](DELAY.md).
 
 Download and open the self-contained HTML files locally to [inspect 139](figures/packing139.html), [explore the 138 subproblems](figures/packing138.html) or [trace the order contradictions](figures/columns.html).
 

@@ -1,0 +1,17 @@
+Distinct boards with a specified initial set 8654
+chain exception 10
+discarded extras 0
+events with bounds 22913
+events without bounds 24842
+free additional 0
+free positive 6761
+free requests 25026
+free vectors 7923
+multiple chains 8
+rigid additional 0
+rigid positive 166
+rigid requests 4207
+rigid vectors 176
+starts 16378576
+Both recursion modes retain every required vector on these boards.
+This test covers small instances only.
