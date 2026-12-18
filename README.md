@@ -58,7 +58,11 @@ The SHA-256 of the exact search program is `8d05d9499cb2bc4874cffbebbe59eae19e2a
 
 ## Check the first branching step
 
-For all 3,937 roots with minimum at least 14, a [direct subset calculation](FIRST.md) gives the exact first choices. Run `python -I -S -B -X utf8 checkFirst38.py` to compare all 313,097 branches with an instrumented build. This includes simultaneous endings and the ten known paths. See the [results](records/first38.log) and [中文推导](FIRST.md#大首组的首次分支).
+The two commands described here cover the first event at **all 9,700,595 roots**. They neither require a saved run nor search beyond this event.
+
+For the 9,696,658 roots with minimum at most 13, run `python -I -S -B -X utf8 checkSmall38.py`. It compares 15,591,688 first choices and checks 354,303 early exclusions by following a relaxed schedule for a few more columns. See the [derivation](SMALL.md), [results](records/small38.log) and [中文推导](SMALL.md#小首组的首次分支).
+
+For the 3,937 roots with minimum at least 14, a [direct subset calculation](FIRST.md) gives the exact first choices. Run `python -I -S -B -X utf8 checkFirst38.py` to compare all 313,097 branches with an instrumented build. This includes simultaneous endings and the ten known paths. See the [results](records/first38.log) and [中文推导](FIRST.md#大首组的首次分支).
 
 ## A separate replay with a smaller first-half budget
 
