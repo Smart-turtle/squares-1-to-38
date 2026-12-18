@@ -1,0 +1,25 @@
+Source 8d05d9499cb2bc4874cffbebbe59eae19e2ac5b00c0ace4ed0654f07dcbd37fd
+calls 120830
+empty stock 8834
+large release 5946
+old ends at period 7075
+old ends at remainder 5464
+room 63 1006
+room 64 1052
+strict two-interval improvement 971
+synthetic states 14000
+ten states 223
+tiny layouts 2996
+tiny states 22054
+valid budget 22277
+wide edge 1974
+width 63 662
+width 64 634
+Decision | pass | reject | stronger untruncated states
+ramp 85356 26640 2636
+pair 90700 21296 0
+lanes-space 85164 26832 2682
+lanes-pieces 76019 35977 836
+modulo-largest 51610 60386 108
+modulo-second 83541 28455 87
+All tested decisions matched. No feasible control was lost. This is not a global coverage proof.

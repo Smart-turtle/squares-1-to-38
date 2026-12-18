@@ -1,0 +1,13 @@
+Retained the feasible control in both orientations: [13, 7] different full columns.
+17 1 columns 12 sweeps 11 empty side 21 fixed 18 at None
+21A 1 columns 16 sweeps 3 empty side 23 fixed 18 at None
+21A 2 columns 15 sweeps 3 empty side 23 fixed 18 at None
+23 1 columns 11 sweeps 7 empty side 18 fixed 18 at 36
+23 2 columns 11 sweeps 7 empty side 18 fixed 18 at 36
+23 3 columns 10 sweeps 7 empty side 18 fixed 18 at 36
+23 4 columns 11 sweeps 7 empty side 18 fixed 18 at 36
+23 5 columns 13 sweeps 4 empty side 21 fixed 18 at None
+23 6 columns 13 sweeps 4 empty side 21 fixed 18 at None
+29A 1 columns 15 sweeps 3 empty side 10 fixed 18 at None
+Rejected all 10 listed projections, no branching or subset sums.
+Exhaustive coverage is a separate step.

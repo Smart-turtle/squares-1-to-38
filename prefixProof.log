@@ -1,0 +1,15 @@
+Checked the 22 successive and five additional replacements in the written proof.
+17 order proof [120, 96, 96, 144, 96, 32, 0] initial endpoints []
+17 prefix 61 orientations and heights [120, 96, 384, 48, 48, 32, 0] wall endpoints []
+21 order proof [120, 240, 96, 24, 0] initial endpoints []
+21 prefix 33 orientations and heights [120, 1440, 96, 144, 0] wall endpoints []
+23A order proof [120, 240, 96, 96, 4, 24] initial endpoints [(29, 31)]
+23A prefix 33 orientations and heights [120, 3600, 1920, 96, 16, 24] wall endpoints [(29, 31)]
+23A with corner restriction [48, 1440, 720, 40, 4, 0]
+23B order proof [120, 720, 288, 24, 0] initial endpoints []
+23B prefix 31 orientations and heights [120, 7200, 288, 48, 0] wall endpoints []
+29 order proof [24, 48, 48, 16] initial endpoints [(29, 38)]
+29 prefix 49 orientations and heights [24, 48, 48, 240] wall endpoints [(29, 38)]
+29 with corner restriction [6, 12, 6, 0]
+All ten listed vectors excluded using only the compressed starts below the indicated cut.
+This test does not enumerate the horizontal projections.

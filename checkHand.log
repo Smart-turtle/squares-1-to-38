@@ -1,0 +1,9 @@
+Checked 38 insertions and removals, 24 strips, 302 empty cells.
+Checked 28 forced columns, 23 half-sum comparisons and 29 order equivalences.
+17 columns [19, 34, 39, 47, 60, 74] local orders [24, 48, 8, 4, 24, 72] empty domain at column 19 in pass 1
+21 columns [61, 72, 74, 81, 101, 108] local orders [720, 8, 72, 8, 4, 12] empty domain at column 72 in pass 1
+23甲 columns [29, 32, 51, 62] local orders [720, 96, 16, 48] empty domain at column 32 in pass 1
+23乙 columns [63, 67, 78, 100, 106] local orders [240, 240, 96, 8, 12] empty domain at column 78 in pass 1
+29 columns [0, 31, 36, 49, 52] local orders [24, 8, 4, 144, 36] empty domain at column 0 in pass 1
+The 19 interval comparisons alone rule out all ten listed projections.
+Completeness of the projection search is separate.

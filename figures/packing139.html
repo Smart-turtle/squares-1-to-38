@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>正方形装填 · 139 的构造</title>
+<style>
+*{box-sizing:border-box}
+html{font-family:"Segoe UI","Microsoft Yahei UI",sans-serif;color:#153447;background:#f7f7f2;font-variant-numeric:tabular-nums}
+body{margin:auto;max-width:1210px;padding:32px 4vw 26px}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1.5px solid #153447;padding-bottom:18px}
+h1{font-size:clamp(24px,3vw,36px);margin:0 0 8px;letter-spacing:-.4px}
+header p,aside p{margin:0;color:#4c6472;font-size:14px;line-height:1.7}
+.tag{color:#1c6261;font-weight:650;font-size:15px}
+main{display:grid;grid-template-columns:minmax(290px,1fr) minmax(245px,.48fr);gap:5%;margin-top:26px}
+figure{margin:0;min-width:0}
+svg{display:block;width:100%;max-height:calc(100vh - 195px);min-height:320px}
+text{font-weight:600;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.tile{cursor:pointer}
+.tile.selected rect{fill:#ad4123;stroke:#7c2608;stroke-width:.28}
+.tile.selected text{fill:white}
+.tile:hover rect{stroke:#bb431c;stroke-width:.36}
+figcaption{font-size:13px;color:#546c77;line-height:1.6;margin-top:10px;text-align:center}
+aside{padding-top:4px}
+h2{font-size:19px;margin:0 0 10px}
+#chooser{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:18px 0}
+button{font:inherit;font-size:15px;font-weight:600;padding:7px 0;border:1px solid #a7bcbf;border-radius:4px;background:transparent;color:#153447;cursor:pointer;min-width:28px}
+button:hover,button:focus-visible{outline:2px solid #bb5834;outline-offset:1px}
+button[aria-pressed=true]{color:#fff;background:#ad4123;border-color:#ad4123}
+#inspector{border-block:1px solid #a7bcbf;padding:16px 0;margin-bottom:19px}
+#inspector strong{display:block;color:#a73d20;font-size:22px;margin-bottom:11px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:9px;margin:0;font-size:15px}
+dt{color:#536974}dd{text-align:right;margin:0;font-weight:600}
+#verification{font-size:15px;margin-bottom:6px;color:#1c6261;font-weight:650}
+#verification.failed{color:#ad4123}
+footer{border-top:1px solid #a7bcbf;color:#52666d;font-size:13px;margin-top:20px;padding-top:12px}
+@media (max-width:760px){body{padding:18px 4vw}header{align-items:flex-start;flex-direction:column;gap:7px}main{grid-template-columns:1fr;gap:20px}svg{max-height:none;min-height:0}#chooser{grid-template-columns:repeat(8,1fr)}aside{padding-top:0}}
+@media print{html{background:white}body{padding:0}header{display:block}main{display:block}aside{display:none}svg{max-height:78vh}}
+</style>
+<header>
+<div><h1>把 38 块正方形放进 139 × 139</h1><p>边长从 1 到 38，各一块。方块可共边，内部互不相交。</p></div>
+<span class="tag">MSE 2049089　/　上界构造</span>
+</header>
+<main>
+<figure>
+<svg viewBox="-5 -3 147 147" aria-label="以左下角为原点的精确排布，数字标注边长">
+<rect x="0" y="0" width="139" height="139" fill="#fff" stroke="#153447" stroke-width=".35"/>
+<g id="s1" data-id="1" class="tile" transform="translate(67,138)"><title>边长 1　左下角 (67, 0)</title><rect width="1" height="1" fill="#267477" stroke="#153e49" stroke-width=".13"/></g>
+<g id="s2" data-id="2" class="tile" transform="translate(64,48)"><title>边长 2　左下角 (64, 89)</title><rect width="2" height="2" fill="#267477" stroke="#153e49" stroke-width=".13"/></g>
+<g id="s3" data-id="3" class="tile" transform="translate(119,48)"><title>边长 3　左下角 (119, 88)</title><rect width="3" height="3" fill="#267477" stroke="#153e49" stroke-width=".13"/></g>
+<g id="s4" data-id="4" class="tile" transform="translate(56,44)"><title>边长 4　左下角 (56, 91)</title><rect width="4" height="4" fill="#267477" stroke="#153e49" stroke-width=".13"/><text x="2" y="2" fill="#ffffff" font-size="1.96">4</text></g>
+<g id="s5" data-id="5" class="tile" transform="translate(85,25)"><title>边长 5　左下角 (85, 109)</title><rect width="5" height="5" fill="#267477" stroke="#153e49" stroke-width=".13"/><text x="2.5" y="2.5" fill="#ffffff" font-size="2.45">5</text></g>
+<g id="s6" data-id="6" class="tile" transform="translate(90,26)"><title>边长 6　左下角 (90, 107)</title><rect width="6" height="6" fill="#267477" stroke="#153e49" stroke-width=".13"/><text x="3" y="3" fill="#ffffff" font-size="2.94">6</text></g>
+<g id="s7" data-id="7" class="tile" transform="translate(88,32)"><title>边长 7　左下角 (88, 100)</title><rect width="7" height="7" fill="#267477" stroke="#153e49" stroke-width=".13"/><text x="3.5" y="3.5" fill="#ffffff" font-size="3.43">7</text></g>
+<g id="s8" data-id="8" class="tile" transform="translate(56,48)"><title>边长 8　左下角 (56, 83)</title><rect width="8" height="8" fill="#267477" stroke="#153e49" stroke-width=".13"/><text x="4" y="4" fill="#ffffff" font-size="3.92">8</text></g>
+<g id="s9" data-id="9" class="tile" transform="translate(79,30)"><title>边长 9　左下角 (79, 100)</title><rect width="9" height="9" fill="#267477" stroke="#153e49" stroke-width=".13"/><text x="4.5" y="4.5" fill="#ffffff" font-size="4.41">9</text></g>
+<g id="s10" data-id="10" class="tile" transform="translate(109,28)"><title>边长 10　左下角 (109, 101)</title><rect width="10" height="10" fill="#c2dcd8" stroke="#153e49" stroke-width=".13"/><text x="5" y="5" fill="#143546" font-size="4.9">10</text></g>
+<g id="s11" data-id="11" class="tile" transform="translate(45,44)"><title>边长 11　左下角 (45, 84)</title><rect width="11" height="11" fill="#c2dcd8" stroke="#153e49" stroke-width=".13"/><text x="5.5" y="5.5" fill="#143546" font-size="4.9">11</text></g>
+<g id="s12" data-id="12" class="tile" transform="translate(107,38)"><title>边长 12　左下角 (107, 89)</title><rect width="12" height="12" fill="#c2dcd8" stroke="#153e49" stroke-width=".13"/><text x="6" y="6" fill="#143546" font-size="4.9">12</text></g>
+<g id="s13" data-id="13" class="tile" transform="translate(96,25)"><title>边长 13　左下角 (96, 101)</title><rect width="13" height="13" fill="#c2dcd8" stroke="#153e49" stroke-width=".13"/><text x="6.5" y="6.5" fill="#143546" font-size="4.9">13</text></g>
+<g id="s14" data-id="14" class="tile" transform="translate(45,30)"><title>边长 14　左下角 (45, 95)</title><rect width="14" height="14" fill="#c2dcd8" stroke="#153e49" stroke-width=".13"/><text x="7" y="7" fill="#143546" font-size="4.9">14</text></g>
+<g id="s15" data-id="15" class="tile" transform="translate(107,51)"><title>边长 15　左下角 (107, 73)</title><rect width="15" height="15" fill="#c2dcd8" stroke="#153e49" stroke-width=".13"/><text x="7.5" y="7.5" fill="#143546" font-size="4.9">15</text></g>
+<g id="s16" data-id="16" class="tile" transform="translate(64,50)"><title>边长 16　左下角 (64, 73)</title><rect width="16" height="16" fill="#c2dcd8" stroke="#153e49" stroke-width=".13"/><text x="8" y="8" fill="#143546" font-size="4.9">16</text></g>
+<g id="s17" data-id="17" class="tile" transform="translate(122,49)"><title>边长 17　左下角 (122, 73)</title><rect width="17" height="17" fill="#c2dcd8" stroke="#153e49" stroke-width=".13"/><text x="8.5" y="8.5" fill="#143546" font-size="4.9">17</text></g>
+<g id="s18" data-id="18" class="tile" transform="translate(45,56)"><title>边长 18　左下角 (45, 65)</title><rect width="18" height="18" fill="#c2dcd8" stroke="#153e49" stroke-width=".13"/><text x="9" y="9" fill="#143546" font-size="4.9">18</text></g>
+<g id="s19" data-id="19" class="tile" transform="translate(60,29)"><title>边长 19　左下角 (60, 91)</title><rect width="19" height="19" fill="#c2dcd8" stroke="#153e49" stroke-width=".13"/><text x="9.5" y="9.5" fill="#143546" font-size="4.9">19</text></g>
+<g id="s20" data-id="20" class="tile" transform="translate(119,28)"><title>边长 20　左下角 (119, 91)</title><rect width="20" height="20" fill="#c2dcd8" stroke="#153e49" stroke-width=".13"/><text x="10" y="10" fill="#143546" font-size="4.9">20</text></g>
+<g id="s21" data-id="21" class="tile" transform="translate(24,30)"><title>边长 21　左下角 (24, 88)</title><rect width="21" height="21" fill="#c2dcd8" stroke="#153e49" stroke-width=".13"/><text x="10.5" y="10.5" fill="#143546" font-size="4.9">21</text></g>
+<g id="s22" data-id="22" class="tile" transform="translate(23,52)"><title>边长 22　左下角 (23, 65)</title><rect width="22" height="22" fill="#c2dcd8" stroke="#153e49" stroke-width=".13"/><text x="11" y="11" fill="#143546" font-size="4.9">22</text></g>
+<g id="s23" data-id="23" class="tile" transform="translate(0,51)"><title>边长 23　左下角 (0, 65)</title><rect width="23" height="23" fill="#c2dcd8" stroke="#153e49" stroke-width=".13"/><text x="11.5" y="11.5" fill="#143546" font-size="4.9">23</text></g>
+<g id="s24" data-id="24" class="tile" transform="translate(0,26)"><title>边长 24　左下角 (0, 89)</title><rect width="24" height="24" fill="#c2dcd8" stroke="#153e49" stroke-width=".13"/><text x="12" y="12" fill="#143546" font-size="4.9">24</text></g>
+<g id="s25" data-id="25" class="tile" transform="translate(86,0)"><title>边长 25　左下角 (86, 114)</title><rect width="25" height="25" fill="#dce6ee" stroke="#153e49" stroke-width=".13"/><text x="12.5" y="12.5" fill="#143546" font-size="4.9">25</text></g>
+<g id="s26" data-id="26" class="tile" transform="translate(0,0)"><title>边长 26　左下角 (0, 113)</title><rect width="26" height="26" fill="#dce6ee" stroke="#153e49" stroke-width=".13"/><text x="13" y="13" fill="#143546" font-size="4.9">26</text></g>
+<g id="s27" data-id="27" class="tile" transform="translate(80,39)"><title>边长 27　左下角 (80, 73)</title><rect width="27" height="27" fill="#dce6ee" stroke="#153e49" stroke-width=".13"/><text x="13.5" y="13.5" fill="#143546" font-size="4.9">27</text></g>
+<g id="s28" data-id="28" class="tile" transform="translate(111,0)"><title>边长 28　左下角 (111, 111)</title><rect width="28" height="28" fill="#dce6ee" stroke="#153e49" stroke-width=".13"/><text x="14" y="14" fill="#143546" font-size="4.9">28</text></g>
+<g id="s29" data-id="29" class="tile" transform="translate(56,0)"><title>边长 29　左下角 (56, 110)</title><rect width="29" height="29" fill="#dce6ee" stroke="#153e49" stroke-width=".13"/><text x="14.5" y="14.5" fill="#143546" font-size="4.9">29</text></g>
+<g id="s30" data-id="30" class="tile" transform="translate(26,0)"><title>边长 30　左下角 (26, 109)</title><rect width="30" height="30" fill="#dce6ee" stroke="#153e49" stroke-width=".13"/><text x="15" y="15" fill="#143546" font-size="4.9">30</text></g>
+<g id="s31" data-id="31" class="tile" transform="translate(32,74)"><title>边长 31　左下角 (32, 34)</title><rect width="31" height="31" fill="#dce6ee" stroke="#153e49" stroke-width=".13"/><text x="15.5" y="15.5" fill="#143546" font-size="4.9">31</text></g>
+<g id="s32" data-id="32" class="tile" transform="translate(0,74)"><title>边长 32　左下角 (0, 33)</title><rect width="32" height="32" fill="#dce6ee" stroke="#153e49" stroke-width=".13"/><text x="16" y="16" fill="#143546" font-size="4.9">32</text></g>
+<g id="s33" data-id="33" class="tile" transform="translate(0,106)"><title>边长 33　左下角 (0, 0)</title><rect width="33" height="33" fill="#dce6ee" stroke="#153e49" stroke-width=".13"/><text x="16.5" y="16.5" fill="#143546" font-size="4.9">33</text></g>
+<g id="s34" data-id="34" class="tile" transform="translate(33,105)"><title>边长 34　左下角 (33, 0)</title><rect width="34" height="34" fill="#dce6ee" stroke="#153e49" stroke-width=".13"/><text x="17" y="17" fill="#143546" font-size="4.9">34</text></g>
+<g id="s35" data-id="35" class="tile" transform="translate(68,104)"><title>边长 35　左下角 (68, 0)</title><rect width="35" height="35" fill="#dce6ee" stroke="#153e49" stroke-width=".13"/><text x="17.5" y="17.5" fill="#143546" font-size="4.9">35</text></g>
+<g id="s36" data-id="36" class="tile" transform="translate(103,103)"><title>边长 36　左下角 (103, 0)</title><rect width="36" height="36" fill="#dce6ee" stroke="#153e49" stroke-width=".13"/><text x="18" y="18" fill="#143546" font-size="4.9">36</text></g>
+<g id="s37" data-id="37" class="tile" transform="translate(102,66)"><title>边长 37　左下角 (102, 36)</title><rect width="37" height="37" fill="#dce6ee" stroke="#153e49" stroke-width=".13"/><text x="18.5" y="18.5" fill="#143546" font-size="4.9">37</text></g>
+<g id="s38" data-id="38" class="tile" transform="translate(64,66)"><title>边长 38　左下角 (64, 35)</title><rect width="38" height="38" fill="#dce6ee" stroke="#153e49" stroke-width=".13"/><text x="19" y="19" fill="#143546" font-size="4.9">38</text></g>
+<g font-size="2.5" fill="#526a77">
+<text x="-2" y="141">0</text><text x="138" y="141.5">139</text>
+<text x="-2.7" y="0">139</text><text x="69.5" y="141.5">x</text>
+<text x="-2.5" y="69.5">y</text></g>
+</svg>
+<figcaption>左下角为原点。数字表示边长，白色空隙共 302 格。小于 4 的方块请用编号定位。</figcaption>
+</figure>
+<aside>
+<h2>查找方块</h2>
+<p>点选图中的方块或下方编号，查看它的坐标。</p>
+<div id="chooser" role="group" aria-label="方块边长"></div>
+<div id="inspector" aria-live="polite">
+<strong id="current"></strong>
+<dl><dt>左下角</dt><dd id="low"></dd><dt>右上角</dt><dd id="high"></dd><dt>面积</dt><dd id="area"></dd></dl>
+</div>
+<p id="verification">正在核验坐标</p>
+<p>38 块占据 19,019 格。页面在本机逐对检查边界与重叠，并逐格核算占用面积。</p>
+</aside>
+</main>
+<footer>该图证明边长 139 足够。边长 138 的可行性需要单独判断。</footer>
+<script>
+"use strict"
+const data=[[1,67,0],[2,64,89],[3,119,88],[4,56,91],[5,85,109],[6,90,107],[7,88,100],[8,56,83],[9,79,100],[10,109,101],[11,45,84],[12,107,89],[13,96,101],[14,45,95],[15,107,73],[16,64,73],[17,122,73],[18,45,65],[19,60,91],[20,119,91],[21,24,88],[22,23,65],[23,0,65],[24,0,89],[25,86,114],[26,0,113],[27,80,73],[28,111,111],[29,56,110],[30,26,109],[31,32,34],[32,0,33],[33,0,0],[34,33,0],[35,68,0],[36,103,0],[37,102,36],[38,64,35]]
+const el=id=>document.getElementById(id)
+function select(s){
+ const [i,x,y]=data[s-1]
+ document.querySelectorAll(".tile").forEach(node=>node.classList.toggle("selected",+node.dataset.id===i))
+ document.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.textContent===i))
+ el("current").textContent="边长 "+i
+ el("low").textContent="("+x+", "+y+")"
+ el("high").textContent="("+(x+i)+", "+(y+i)+")"
+ el("area").textContent=i*i
+}
+for(const [s] of data){
+ let b=document.createElement("button")
+ b.textContent=s
+ b.onclick=()=>select(s)
+ el("chooser").append(b)
+ el("s"+s).addEventListener("click",()=>select(s))
+}
+select(6)
+function verify(){
+ let count=0,area=0,grid=new Uint8Array(139*139)
+ for(let t=0;t<data.length;t++){
+  let [i,x,y]=data[t]
+  if(![i,x,y].every(Number.isInteger)||i!==t+1||x<0||x+i>139||y<0||y+i>139)return false
+  let group=el("s"+i),box=group.querySelector("rect")
+  if(+box.getAttribute("width")!==i||+box.getAttribute("height")!==i||group.getAttribute("transform")!=="translate("+x+","+(139-y-i)+")")return false
+  for(let u=0;u<t;u++){
+   const [j,a,b]=data[u]
+   if(x+i>a&&a+j>x&&y+i>b&&b+j>y)return false
+   count++
+  }
+  for(let a=x;a<x+i;a++)for(let b=y;b<y+i;b++){
+   if(grid[139*b+a])return false
+   grid[139*b+a]=i
+   area++
+  }
+ }
+ return count===703&&data.length===38&&area===19019&&grid.filter(v=>!v).length===302
+}
+const ok=verify()
+el("verification").textContent=ok?"边界与 703 对方块均通过检查":"坐标核验失败"
+el("verification").classList.toggle("failed",!ok)
+</script>
+</html>

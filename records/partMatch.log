@@ -1,0 +1,13 @@
+a02-13 layers 2 13 roots 9696658 events 307176072811 leaves 0
+a14-17 layers 14 17 roots 3171 events 1020119641645 leaves 1
+a18-18 layers 18 18 roots 237 events 474557340381 leaves 0
+a19-19 layers 19 19 roots 165 events 621436067178 leaves 0
+a20-20 layers 20 20 roots 129 events 697244581236 leaves 0
+a21-21 layers 21 21 roots 97 events 705900558270 leaves 2
+a22-22 layers 22 22 roots 68 events 608507574753 leaves 0
+a23-25 layers 23 25 roots 55 events 464038268580 leaves 6
+a26-27 layers 26 27 roots 1 events 62749541967 leaves 0
+a28-28 layers 28 28 roots 1 events 70573460139 leaves 0
+a29-29 layers 29 29 roots 2 events 197613241035 leaves 1
+a30-38 layers 30 38 roots 11 events 331726209241 leaves 0
+complete {'roots': 9700595, 'events': 5561642557236, 'leaves': 10}

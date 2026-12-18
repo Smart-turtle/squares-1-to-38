@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>十个投影的纵向次序矛盾 · MSE 2049089</title>
+<style>
+*{box-sizing:border-box}body{background:#f2f5f4;color:#18364a;font:16px/1.65 "Microsoft YaHei",system-ui,sans-serif;margin:0}main{width:min(1150px,95%);margin:20px auto}header{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;flex-wrap:wrap}h1,h2,h3,p{margin:0}h1{font:700 clamp(24px,3vw,34px)/1.4 "Microsoft YaHei",sans-serif;letter-spacing:.02em}h2{font-size:18px}small,.muted,figcaption{color:#496371;font-size:14px}.eyebrow{color:#006962;letter-spacing:.15em;font:600 13px/2 system-ui}button,select{font:inherit;line-height:1.5;color:#163b52;background:#fff;border:1px solid #bfd0d2;border-radius:6px;padding:7px 13px;cursor:pointer}select{font-weight:600;min-width:112px}button:hover,select:hover{border-color:#08786c;background:#f0f8f7}button:disabled{opacity:.45;cursor:default}button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #b34b15;outline-offset:2px}header .muted{display:block;padding:5px 0}article,.band{border:1px solid #d2e1df;border-radius:10px;background:white;padding:16px 20px}.band{margin:14px 0}nav,.row,#path,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.row{justify-content:space-between;gap:12px}.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.start{font:600 15px/1.4 ui-monospace,Consolas,monospace}#path{margin-top:10px;gap:4px;font-family:Cambria,"Times New Roman",serif;font-size:19px;font-weight:600}#path span{padding:3px 6px;border-radius:5px}#path span.sel{background:#e1f1ed;color:#00675c}#path button{padding:0 7px;min-width:34px;font-family:Cambria,serif;font-size:21px;background:#f5f8f8}#path button[aria-current=step]{background:#086c65;color:white;border-color:#086c65}.columns{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;align-items:start}.panel{display:flex;gap:10px;flex-flow:column}.legend{font-size:13px;gap:4px 16px}.legend i{display:inline-block;vertical-align:middle;width:11px;height:11px;border-radius:2px}.pivot{background:#006c67;color:white}.test{background:#a24418;color:white}.both{background:#506c80;color:white}.other{background:#d9e6ed;color:#16384f}.small{font-size:14px}.grid{display:flex;gap:6px;flex-wrap:wrap;margin:5px 0}.grid b{display:inline-block;border-radius:5px;font:600 16px/33px Consolas,monospace;width:36px;text-align:center}table{border-collapse:collapse;width:100%;font-size:15px;text-align:left;line-height:1.5;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #d6e3e4;padding:7px 4px;vertical-align:top}th{color:#3d596a;background:#f3f7f7;font-weight:500}tr:last-child td{border:0}#equal td{font-family:Consolas,monospace;font-size:15px}#equal td:last-child{font:14px/1.5 "Microsoft YaHei",sans-serif;color:#00675c}em{font-style:normal;color:#a24418;font-weight:bold}strong{color:#006c67}.result{border-left:4px solid #00736b;padding:11px 13px;background:#eaf5f2;color:#15493e;border-radius:0 6px 6px 0}.end{margin-top:14px;border-color:#a24418;color:#723411;background:#fff6ec}details{margin:13px 0;background:#fff;padding:10px 16px;border:1px solid #d7e2e3;border-radius:8px}summary{cursor:pointer;font-weight:600}details p{margin-top:9px}#starts{font-family:Consolas,monospace;overflow-wrap:anywhere;margin-top:10px}footer{margin:12px 0 32px;color:#516777;font-size:14px}svg{display:block;width:100%;height:auto;overflow:visible}#passed{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}.eq{font:600 19px/1.75 Cambria,"Times New Roman",serif}#counter{font-size:14px}#example{font-variant-numeric:tabular-nums}#capacity{font-size:13px}#capacity td,#capacity th{padding:4px 5px}#capacity th{white-space:nowrap}#chart{margin-top:5px}#error{color:#992e00}#cut{color:#00675c;font-weight:600}#cols{display:flex;flex-direction:column;gap:5px}.steptext{max-width:65ch}.sr{position:absolute;left:-10000px}
+@media(max-width:900px){.columns{grid-template-columns:1fr}main{width:94%;margin:14px auto}article,.band{padding:12px 14px}header{gap:8px}#chart{max-width:580px;margin:auto;width:100%}#path{font-size:17px}#path span{padding:3px}#path button{min-width:30px;font-size:19px;padding:1px 6px}header .muted{font-size:13px}.row{gap:7px}}
+@media(max-width:465px){body{font-size:15px}#capacity{font-size:12px}#capacity td,#capacity th{padding:5px 2px}#equal td{font-size:13px}#equal td:last-child{font-size:13px}td,th{font-size:13px;padding:6px 3px}button,select{padding:6px 9px}.legend{gap:5px 13px}h1{font-size:23px}.eq{font-size:17px}}
+@media print{body{background:white;font-size:11pt}.columns{display:block}article,details,.band{break-inside:avoid}nav{display:none}*{print-color-adjust:exact}}
+</style>
+<main>
+<header>
+<div><div class="eyebrow">MSE 2049089　/　138 × 138</div><h1>为什么这十个投影都放不下？</h1>
+<p class="muted">记 i ≺ j 表示边长 i 的方块在边长 j 的方块下方。点击 ⇔ 可查看每一步。</p></div>
+<div class="bar"><label for="example">选择投影</label><select id="example"></select></div>
+</header>
+<p id="error" role="alert"></p><noscript>请启用 JavaScript 逐步查看矛盾。静态表见同侧关系.md。</noscript>
+<section class="band" aria-label="次序链">
+<div class="row"><div class="bar"><span class="muted">从最左边开始的方块</span><b id="first" class="start"></b></div>
+<nav><button id="prev">上一步</button><span id="counter"></span><button id="next">下一步</button></nav></div>
+<div id="path"></div></section>
+<div class="columns">
+<article class="panel">
+<div class="row"><h2>两列都必须填满</h2><span id="cut"></span></div>
+<div class="legend"><span><i class="pivot"></i> 公共参照块</span><span><i class="test"></i> 比较的两块</span><span><i class="both"></i> 其余公共块</span><span><i class="other"></i> 其余块</span></div>
+<div id="cols"></div>
+<p class="small muted">每行按边长递增列出必经该列的方块，行内数字相加为 138。它们在这一列上下相接，不能留空。</p>
+<div id="chart"></div>
+<p class="small muted">线段表示压紧后各块的横向区间。两条虚线标出所比较的列，纵轴只表示边长。</p>
+</article>
+<article class="panel">
+<div class="row"><h2>从下方的总高度比较</h2><span class="eq" id="equation"></span></div>
+<p id="why"></p><p id="difference" class="small"></p>
+<table id="equal" aria-label="所有等和选择"><thead></thead><tbody></tbody></table>
+<div id="therefore" class="result" aria-live="polite"></div>
+<h2>哪些方块必经这两列？</h2>
+<p class="small" id="rule"></p>
+<table id="capacity" aria-label="必要面积损失检验"><thead><tr><th>列号</th><th>前缀空格</th><th>剩余预算</th><th>最小损失</th></tr></thead><tbody></tbody></table>
+<p class="muted small" id="detail"></p>
+</article>
+</div>
+<div class="result end" id="finish"></div>
+<details><summary>查看全部 37 个起点和逐块计算</summary>
+<p>边长 s 从 2 到 38，压紧后的起点为 z。下方列出所有在投影中覆盖这两列之一的块。损失值表示将这块向右移出相应列时，前缀至少减少的面积。横线表示这块在投影中未经过该列。</p>
+<p id="starts"></p>
+<table id="all"><thead></thead><tbody></tbody></table>
+</details>
+<details><summary>这一步在完整证明中起什么作用？</summary>
+<p>去掉单位方块后总面积为 19,018，整个容器空 26 格。反射后，左半区至多空 13 格。横向压紧得到起点 z，真实横坐标 x 必满足 x ≥ z。因此放回真实位置时，前缀已占面积只会减少。</p>
+<p>每个真实排布都产生一个符合条件的投影。外部程序逐一搜索了 9,700,595 个首组，得到这里的十个投影。此页面只核对十个投影的排除。全量搜索见随附程序 prove38.py 和完整论证第 1 至 7 节。</p>
+<p>这个页面和论文分别选取了能推出矛盾的列。列号都从 0 开始。五条次序链的逐步证明也可在 Cycles38.lean 和同侧关系.md 中核对。</p>
+</details>
+<footer><span id="passed"></span>　·　切换投影可查看其他起点。两列的差集可能有多种等和选择，表格列出全部可能。</footer>
+</main>
+<script>
+'use strict';
+const examples=[{"label":"17","z":[98,31,90,98,94,98,98,73,90,94,82,34,33,90,17,0,82,0,19,39,60,59,82,73,34,47,31,74,60,0,106,105,0,103,37,0,100],"cols":[[19,34],[34,39],[47,60],[60,74],[47,60],[39,47],[34,39]],"path":[[13,20],[26,20],[26,36],[22,36],[22,27],[21,27],[21,13],[20,13]]},{"label":"21A","z":[29,105,47,90,95,74,21,61,90,21,57,57,47,46,74,29,29,32,61,0,0,51,22,32,46,81,72,0,108,70,0,105,0,34,69,101,100],"cols":[[61,72],[72,101],[101,108],[81,101],[74,81]],"path":[[20,28],[20,36],[37,36],[37,27],[28,27],[28,20]]},{"label":"21B","z":[29,105,47,96,90,74,21,61,90,21,57,57,47,46,74,29,29,32,61,0,0,51,22,32,46,81,72,0,108,70,0,105,0,34,69,101,100],"cols":[[61,72],[72,101],[101,108],[81,101],[74,81]],"path":[[20,28],[20,36],[37,36],[37,27],[28,27],[28,20]]},{"label":"23A","z":[26,23,31,100,31,23,29,53,90,51,23,90,37,90,35,51,87,68,62,82,31,0,29,0,25,79,51,0,0,0,106,105,66,103,30,53,100],"cols":[[29,32],[32,51],[29,32],[32,35],[35,37],[32,35]],"path":[[4,8],[22,8],[22,12],[6,12],[6,16],[8,16],[8,4]]},{"label":"23B","z":[23,25,31,100,31,23,29,53,90,51,23,90,37,90,35,51,87,68,62,82,31,0,29,0,25,79,51,0,0,0,106,105,66,103,30,53,100],"cols":[[29,32],[32,51],[29,32],[32,35],[35,37],[32,35]],"path":[[4,8],[22,8],[22,12],[6,12],[6,16],[8,16],[8,4]]},{"label":"23C","z":[23,85,86,86,23,23,23,91,76,75,63,76,86,85,89,50,67,31,85,31,63,0,52,0,52,25,78,0,0,0,106,105,29,103,67,30,100],"cols":[[67,78],[63,67],[67,78],[78,100],[100,106],[78,100]],"path":[[10,36],[12,36],[12,18],[28,18],[28,38],[36,38],[36,10]]},{"label":"23D","z":[23,85,95,95,23,23,23,86,76,75,63,76,86,85,89,50,67,31,85,31,63,0,52,0,52,25,78,0,0,0,106,105,29,103,67,30,100],"cols":[[67,78],[63,67],[67,78],[78,100],[100,106],[78,100]],"path":[[10,36],[12,36],[12,18],[28,18],[28,38],[36,38],[36,10]]},{"label":"23E","z":[23,86,85,86,23,23,23,91,76,75,63,76,86,85,89,50,67,31,85,31,63,0,52,0,52,25,78,0,0,0,106,105,29,103,67,30,100],"cols":[[67,78],[63,67],[67,78],[78,100],[100,106],[78,100]],"path":[[10,36],[12,36],[12,18],[28,18],[28,38],[36,38],[36,10]]},{"label":"23F","z":[23,86,86,85,23,23,23,90,76,75,63,76,86,85,89,50,67,31,85,31,63,0,52,0,52,25,78,0,0,0,106,105,29,103,67,30,100],"cols":[[67,78],[63,67],[67,78],[78,100],[100,106],[78,100]],"path":[[10,36],[12,36],[12,18],[28,18],[28,38],[36,38],[36,10]]},{"label":"29A","z":[108,66,48,105,29,110,67,66,38,106,36,66,79,93,92,75,48,86,66,117,116,29,67,91,79,52,38,0,108,36,106,105,35,0,0,69,0],"cols":[[0,31],[36,49],[31,36],[36,52],[31,36]],"path":[[6,38],[23,38],[23,12],[23,31],[38,31],[38,6]]}];
+const el=id=>document.getElementById(id),sum=S=>S.reduce((x,y)=>x+y,0),fmt=S=>S.join('、')||'空集';
+const inside=(s,a)=>a.includes(s);
+function insist(b){if(!b)throw Error('投影或矛盾链未通过检查')}
+function column(d,c){
+  const k=c+1,cap=k<=69?13:26,loss={},row=[];
+  let cost=0;
+  for(let s=2;s<=38;s++){
+    const z=d.z[s-2];
+    cost+=s*Math.min(s,Math.max(0,k-z));
+    if(z<k&&k<=z+s)loss[s]=s*(k-z);
+  }
+  const empty=138*k-cost,spare=cap-empty;
+  insist(empty>=0&&spare>=0);
+  for(const s of Object.keys(loss).map(Number))if(loss[s]>spare)row.push(s);
+  insist(sum(row)===138);
+  return {k,c,cap,empty,spare,loss,row,min:Math.min(...row.map(s=>loss[s]))}
+}
+function sets(S){return S.reduce((v,s)=>v.concat(v.map(a=>a.concat([s]))),[[]])}
+function model(d,i){
+  const [a,b]=d.cols[i].map(c=>column(d,c));
+  const x=d.path[i],y=d.path[i+1],r=x[0]===y[0]?0:1,p=x[r],s=x[1-r],t=y[1-r];
+  const A=a.row.filter(q=>!inside(q,b.row)),B=b.row.filter(q=>!inside(q,a.row));
+  const all=Array.from(new Set([...a.row,...b.row])).sort((a,b)=>a-b);
+  insist(inside(p,a.row)&&inside(p,b.row)&&p===y[r]&&s!==t);
+  insist(inside(s,[...A,...B])&&inside(t,[...A,...B]));
+  const options=[];
+  for(const X of sets(A))for(const Y of sets(B))if(sum(X)===sum(Y)){
+    const below=inside(s,[...X,...Y]);
+    insist(below===inside(t,[...X,...Y]));
+    options.push({X,Y,below,h:sum(X)})
+  }
+  insist(options.length>=2);
+  return {x,y,p,s,t,a,b,A,B,all,options:options.sort((v,w)=>v.h-w.h)}
+}
+function checkdata(){
+  let n=0;
+  insist(examples.length===10&&new Set(examples.map(q=>q.z.join(','))).size===10);
+  for(const d of examples){
+    insist(d.path.length===d.cols.length+1&&d.z.length===37);
+    const [u,v]=d.path[0],[f,g]=d.path.at(-1);
+    insist(u!==v&&f===v&&g===u);
+    let together=false;
+    for(let i=0;i<d.cols.length;i++){
+      const m=model(d,i);
+      if([m.a,m.b].some(w=>w.row.includes(u)&&w.row.includes(v)))together=true;
+      n++;
+    }
+    insist(together)
+  }
+  insist(n===58);
+  el('passed').textContent='已核对 10 个投影的 58 次次序替换'
+}
+function relation(v){return v.join(' ≺ ')}
+function role(m,s){return m.p===s?'pivot':s===m.s||s===m.t?'test':m.a.row.includes(s)&&m.b.row.includes(s)?'both':'other'}
+function plot(d,m){
+  let h=36+m.all.length*21,w=440,X=q=>38+q/138*(w-55),ink={pivot:'#006c67',test:'#a24418',both:'#506c80',other:'#a7bdca'};
+  let v='<svg role="img" aria-label="各边长在压紧投影中的横向区间" viewBox="0 0 440 '+h+'"><g font-family="Consolas, monospace" font-size="13" fill="#39596c">';
+  const line=(u,y,r,z,c,b,d='')=>'<line x1="'+u+'" y1="'+y+'" x2="'+r+'" y2="'+z+'" stroke="'+c+'" stroke-width="'+b+'" '+d+'/>';
+  const text=(x,y,n,a='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'">'+n+'</text>';
+  for(let q of [0,23,46,69,92,115,138])v+=text(X(q),h-2,q)+line(X(q),15,X(q),h-16,'#e0e9eb',1);
+  m.all.forEach((s,i)=>{
+    let z=d.z[s-2],y=26+21*i;
+    v+=text(24,y+4,s,'end')+line(X(0),y,X(138),y,'#f2f5f7',1)+line(X(z),y,X(z+s),y,ink[role(m,s)],9);
+  });
+  for(let q of [m.a.c,m.b.c]){
+    let x=X(q+.5);
+    v+=line(x,14,x,h-16,'#172d3c',1.25,'stroke-dasharray="4 3"')+text(x+(q===m.a.c?-1:1),11,q,q===m.a.c?'end':'start')
+  }
+  el('chart').innerHTML=v+'</g></svg>'
+}
+let i=0;
+function render(){
+  const d=examples[+el('example').value],m=model(d,i),{a,b,p,s,t,x,y,A,B,options}=m;
+  const eq=relation(x)+' ⇔ '+relation(y),ids=[a,b],first=d.path[0],last=d.path.at(-1);
+  el('first').textContent=fmt(d.z.map((q,j)=>q===0?j+2:null).filter(Boolean));
+  el('cut').textContent='第 '+a.c+'、'+b.c+' 列';
+  el('path').replaceChildren();
+  d.path.forEach((v,j)=>{
+    const node=document.createElement('span');
+    node.textContent=relation(v);
+    if(i===j||i+1===j)node.className='sel';
+    el('path').append(node);
+    if(j===d.cols.length)return;
+    const bt=document.createElement('button');
+    bt.textContent='⇔';bt.setAttribute('aria-label','第 '+(j+1)+' 步，比较第 '+d.cols[j].join('、')+' 列');
+    if(i===j)bt.setAttribute('aria-current','step');
+    bt.onclick=()=>{i=j;render();el('path').querySelector('[aria-current]').focus({preventScroll:true})};
+    el('path').append(bt)
+  });
+  el('counter').textContent='第 '+(i+1)+' / '+d.cols.length+' 步';
+  el('prev').disabled=i===0;el('next').disabled=i===d.cols.length-1;
+  el('cols').innerHTML=ids.map(o=>'<div class="grid"><span class="muted" style="min-width:68px;line-height:33px">第 '+o.c+' 列</span>'+o.row.map(v=>'<b class="'+role(m,v)+'">'+v+'</b>').join('')+'<span style="line-height:33px">= 138</span></div>').join('');
+  plot(d,m);
+  el('equation').textContent=eq;
+  el('why').innerHTML='两列都经过<strong>边长 '+p+' 的方块</strong>。它下方的总高度相同。消去两列共有的方块后，剩余部分的高度之和仍须相等。';
+  el('difference').textContent='第 '+a.c+' 列独有 '+fmt(A)+'。第 '+b.c+' 列独有 '+fmt(B)+'。';
+  el('equal').tHead.innerHTML='<tr><th>第 '+a.c+' 列下方</th><th>第 '+b.c+' 列下方</th><th>等和</th><th>'+s+' 和 '+t+'</th></tr>';
+  const add=L=>L.map(q=>q===s||q===t?'<em>'+q+'</em>':q).join(' + ')||'∅';
+  el('equal').tBodies[0].innerHTML=options.map(u=>'<tr><td>'+add(u.X)+'</td><td>'+add(u.Y)+'</td><td>'+u.h+'</td><td>'+(u.below?'一起在下':'一起在上')+'</td></tr>').join('');
+  el('therefore').innerHTML='在全部 '+options.length+' 种选择中，<em>'+s+' 和 '+t+'</em> 都在 <strong>'+p+'</strong> 的同一侧。把 '+s+' 换成 '+t+'，比较结果不变。<div class="eq">'+eq+'</div>';
+  el('rule').textContent='看第 c 列时，前缀包括第 0 至 c 列，共 c+1 列。若把某块右移到这一列之后，前缀损失至少为边长乘以这块已进入前缀的宽度。';
+  el('capacity').tBodies[0].innerHTML=ids.map(w=>'<tr><td>'+w.c+'</td><td>'+w.empty+'</td><td>'+w.cap+' − '+w.empty+' = '+w.spare+'</td><td>'+w.min+' > '+w.spare+'</td></tr>').join('');
+  el('detail').textContent='最小损失取该行列出的方块中的最小值，每块都超出剩余预算。例如边长 '+p+' 的块起点为 '+d.z[p-2]+'，移出第 '+a.c+' 列要损失 '+p+' × ('+a.k+' − '+d.z[p-2]+') = '+a.loss[p]+' 格。';
+  const j=d.cols.flat().find(c=>first.every(s=>column(d,c).row.includes(s)));
+  el('finish').innerHTML='<b>整条链的矛盾</b>　由 '+d.cols.length+' 个等价关系得到 <span class="eq">'+relation(first)+' ⇔ '+relation(last)+'</span>。这两块都穿过第 '+j+' 列，必有一块在另一块下方，两个方向恰好一个成立。';
+  el('starts').textContent='z₂ … z₃₈ = ('+d.z.join(', ')+')';
+  el('all').tHead.innerHTML='<tr><th>边长</th><th>起点</th>'+ids.map(w=>'<th>移出第 '+w.c+' 列的损失</th>').join('')+'</tr>';
+  el('all').tBodies[0].innerHTML=d.z.map((z,r)=>[r+2,z]).filter(([s])=>ids.some(w=>w.loss[s])).map(([s,z])=>'<tr><td>'+s+'</td><td>'+z+'</td>'+ids.map(w=>'<td>'+(w.loss[s]?w.loss[s]+(w.loss[s]>w.spare?' > ':' ≤ ')+w.spare:'—')+'</td>').join('')+'</tr>').join('');
+}
+function start(){
+  checkdata();
+  examples.forEach((d,n)=>el('example').add(new Option(d.label,n)));
+  el('example').onchange=()=>{i=0;render()};
+  el('prev').onclick=()=>{if(i>0){i--;render()}};
+  el('next').onclick=()=>{if(i<examples[+el('example').value].cols.length-1){i++;render()}};
+  render()
+}
+try{start()}catch(error){el('error').textContent='核对失败，请检查文件完整性。';throw error}
+</script></html>

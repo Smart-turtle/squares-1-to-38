@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>正方形装填 · 边长 138 的十三种构造</title>
+<style>
+
+*{box-sizing:border-box}
+html{font-family:"Segoe UI","Microsoft Yahei UI",sans-serif;color:#153447;background:#f7f7f2;font-variant-numeric:tabular-nums}
+body{margin:auto;max-width:1210px;padding:32px 4vw 26px}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1.5px solid #153447;padding-bottom:18px}
+h1{font-size:clamp(24px,3vw,36px);margin:0 0 8px;letter-spacing:-.4px}
+header p,aside p{margin:0;color:#4c6472;font-size:14px;line-height:1.7}
+.tag{color:#1c6261;font-weight:650;font-size:15px}
+main{display:grid;grid-template-columns:minmax(290px,1fr) minmax(245px,.48fr);gap:5%;margin-top:26px}
+figure{margin:0;min-width:0}
+svg{display:block;width:100%;max-height:calc(100vh - 195px);min-height:320px}
+text{font-weight:600;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.tile{cursor:pointer}
+.tile.selected rect{fill:#ad4123;stroke:#7c2608;stroke-width:.28}
+.tile.selected text{fill:white}
+.tile:hover rect{stroke:#bb431c;stroke-width:.36}
+figcaption{font-size:13px;color:#546c77;line-height:1.6;margin-top:10px;text-align:center}
+aside{padding-top:4px}
+h2{font-size:19px;margin:0 0 10px}
+#chooser{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:18px 0}
+button{font:inherit;font-size:15px;font-weight:600;padding:7px 0;border:1px solid #a7bcbf;border-radius:4px;background:transparent;color:#153447;cursor:pointer;min-width:28px}
+button:hover,button:focus-visible{outline:2px solid #bb5834;outline-offset:1px}
+button[aria-pressed=true]{color:#fff;background:#ad4123;border-color:#ad4123}
+#inspector{border-block:1px solid #a7bcbf;padding:16px 0;margin-bottom:19px}
+#inspector strong{display:block;color:#a73d20;font-size:22px;margin-bottom:11px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:9px;margin:0;font-size:15px}
+dt{color:#536974}dd{text-align:right;margin:0;font-weight:600}
+#verification{font-size:15px;margin-bottom:6px;color:#1c6261;font-weight:650}
+#verification.failed{color:#ad4123}
+footer{border-top:1px solid #a7bcbf;color:#52666d;font-size:13px;margin-top:20px;padding-top:12px}
+@media (max-width:760px){body{padding:18px 4vw}header{align-items:flex-start;flex-direction:column;gap:7px}main{grid-template-columns:1fr;gap:20px}svg{max-height:none;min-height:0}#chooser{grid-template-columns:repeat(8,1fr)}aside{padding-top:0}}
+@media print{html{background:white}body{padding:0}header{display:block}main{display:block}aside{display:none}svg{max-height:78vh}}
+
+#family{display:flex;flex-direction:column;gap:7px;min-width:17em}
+#family label{font-size:14px;color:#1c6261;font-weight:bold}
+select{font:inherit;font-weight:600;color:inherit;border:1px solid #6f999a;background:#fff;border-radius:5px;padding:9px}
+#note{font-size:14px;max-width:42em}
+#note:empty{display:none}
+#verification{margin-top:14px}
+aside p + p{margin-top:8px}
+#chooser{gap:5px;margin:12px 0}
+#chooser button{padding:6px 0}
+#inspector{margin:14px 0}
+@media(max-width:760px){#family{min-width:0;width:100%}}
+</style>
+<header>
+<div><h1>哪些方块能装进 138 × 138？</h1>
+<p id="note">可选择只缺一块的排布，也可以查看原题中的连续边长。</p></div>
+<div id="family"><label for="case">选择要放入的方块</label>
+<select id="case" aria-label="选择排布">
+<optgroup label="37 块，缺一个边长">
+<option value="6" selected>1 至 38，缺 6</option>
+<option value="7">1 至 38，缺 7</option>
+<option value="8">1 至 38，缺 8</option>
+<option value="9">1 至 38，缺 9</option>
+<option value="10">1 至 38，缺 10</option>
+<option value="11">1 至 38，缺 11</option>
+<option value="12">1 至 38，缺 12</option>
+<option value="13">1 至 38，缺 13</option>
+<option value="14">1 至 38，缺 14</option>
+<option value="15">1 至 38，缺 15</option>
+</optgroup>
+<optgroup label="连续的边长">
+<option value="-9">9 至 38</option>
+<option value="-8">8 至 38</option>
+<option value="-7">7 至 38</option>
+</optgroup>
+</select></div>
+</header>
+<main>
+<figure>
+<svg viewBox="-5 -3 146 146" aria-label="正方形装填示意图，原点在左下角，数字表示方块边长">
+<rect width="138" height="138" fill="#fff" stroke="#153447" stroke-width=".35"/>
+<g id="pieces"></g>
+<g font-size="2.5" fill="#526a77">
+<text x="-2" y="140">0</text><text x="137" y="140.5">138</text>
+<text x="-2.7" y="0">138</text><text x="69" y="140.5">x</text>
+<text x="-2.5" y="69">y</text></g>
+</svg>
+<figcaption>左下角为原点。方块中的数字表示边长，白色为空格。</figcaption>
+</figure>
+<aside>
+<h2 id="summary"></h2>
+<p id="move"></p>
+<div id="chooser" role="group" aria-label="查看各方块的坐标"></div>
+<div id="inspector" aria-live="polite">
+<strong id="current"></strong>
+<dl><dt>左下角</dt><dd id="low"></dd><dt>右上角</dt><dd id="high"></dd><dt>面积</dt><dd id="area"></dd></dl>
+</div>
+<h2>为什么 138 最小？</h2>
+<p id="lower"></p>
+<p id="verification" role="status"></p>
+</aside>
+</main>
+<footer>这十三个子问题各有独立的上界和下界。完整的 38 块装填还需单独论证。　MSE 2049089</footer>
+<script>
+"use strict"
+const base=[[1,25,108],[2,108,110],[3,56,91],[4,85,109],[5,90,108],[7,56,83],[8,87,100],[9,78,100],[10,108,100],[11,45,83],[12,106,88],[13,95,100],[14,45,94],[15,106,73],[16,63,73],[17,121,73],[18,45,65],[19,59,90],[20,118,90],[21,24,87],[22,23,65],[23,0,65],[24,0,88],[25,85,113],[26,0,112],[27,79,73],[28,110,110],[29,56,109],[30,26,108],[31,32,34],[32,0,33],[33,0,0],[34,33,0],[35,67,0],[36,102,0],[37,101,36],[38,63,35]],el=id=>document.getElementById(id),W=138
+const fmt=x=>x.toLocaleString("en-US")
+let items=[]
+function select(i){
+ const [s,x,y]=items.find(r=>r[0]===i)
+ document.querySelectorAll(".tile").forEach(node=>node.classList.toggle("selected",+node.dataset.id===s))
+ document.querySelectorAll("#chooser button").forEach(b=>b.setAttribute("aria-pressed",+b.textContent===s))
+ el("current").textContent="边长 "+s
+ el("low").textContent="("+x+", "+y+")"
+ el("high").textContent="("+(x+s)+", "+(y+s)+")"
+ el("area").textContent=fmt(s*s)
+}
+function audit(t){
+ let pairs=0,used=0,mask=new Uint8Array(W*W)
+ const expected=Array.from({length:38},(_,i)=>i+1).filter(s=>t>0?s!==t:s>=-t)
+ if(expected.length!==items.length)return false
+ for(let j=0;j<items.length;j++){
+  let [s,x,y]=items[j]
+  if(s!==expected[j]||![x,y].every(Number.isInteger)||Math.min(x,y)<0||Math.max(x,y)+s>W)return false
+  let g=el("s"+s),rect=g.querySelector("rect")
+  if(+rect.getAttribute("width")!==s||+rect.getAttribute("height")!==s||g.getAttribute("transform")!=="translate("+x+","+(W-y-s)+")")return false
+  for(let q=0;q<j;q++){
+   const [r,a,b]=items[q]
+   if(x+s>a&&a+r>x&&y+s>b&&b+r>y)return false
+   pairs++
+  }
+  for(let a=x;a<x+s;a++)for(let b=y;b<y+s;b++){
+   const p=W*b+a
+   if(mask[p])return false
+   mask[p]=s
+   used++
+  }
+ }
+ if(used!==expected.reduce((a,s)=>a+s*s,0)||used<=137*137||used+mask.filter(v=>!v).length!==W*W)return false
+ return {used,pairs}
+}
+function display(){
+ const t=+el("case").value
+ items=t<0?base.filter(r=>r[0]>=-t):base.map(([s,x,y])=>[s===t?6:s,x,y]).sort((a,b)=>a[0]-b[0])
+ el("move").textContent=t<0?"保留边长至少为 "+(-t)+" 的方块，坐标不变。":t===6?"保留原排布的 37 块。点击图形或编号查看坐标。":"在原来边长 "+t+" 的方块左下角放入边长 6 的方块，其他位置不变。"
+ el("pieces").innerHTML=""
+ el("chooser").replaceChildren()
+ for(const [s,x,y] of items){
+  let g=document.createElementNS("http://www.w3.org/2000/svg","g")
+  g.id="s"+s
+  g.dataset.id=s
+  g.setAttribute("class","tile")
+  g.setAttribute("transform","translate("+x+","+(W-y-s)+")")
+  let color=s<10?"#267477":s<25?"#c2dcd8":"#dce6ee"
+  g.innerHTML='<title>边长 '+s+'，左下角 ('+x+', '+y+')</title><rect width="'+s+'" height="'+s+'" fill="'+color+'" stroke="#153e49" stroke-width=".13"/>'+
+   (s<4?"":'<text x="'+s/2+'" y="'+s/2+'" font-size="'+Math.min(s*.49,4.9)+'" fill="'+(s<10?'white':'#143546')+'">'+s+'</text>')
+  el("pieces").append(g)
+  let b=document.createElement("button")
+  b.textContent=s
+  b.onclick=()=>select(s)
+  el("chooser").append(b)
+  g.addEventListener("click",b.onclick)
+ }
+ select(t>6?6:t===6?7:-t)
+ let result=audit(t)
+ let msg=el("verification")
+ msg.classList.toggle("failed",!result)
+ msg.textContent=result?"边界、"+result.pairs+" 对方块和逐格占用均通过检查":"坐标核验失败"
+ el("summary").textContent=result?items.length+" 块，余 "+fmt(W*W-result.used)+" 格":""
+ el("lower").textContent=result?"占用 "+fmt(result.used)+" 格，超过 137² 的 18,769 格。若容器边长小于 138，将左下角坐标向下取整，所有方块仍分离，且必须放进 137 × 137，面积不够。":""
+}
+el("case").addEventListener("change",display)
+display()
+</script>
+</html>
