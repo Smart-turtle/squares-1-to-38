@@ -8,6 +8,12 @@
 
 **中文**　允许实坐标和边界接触，方块各边与容器平行。计算机辅助证明给出最小边长 139。可先读[中文论文](paper/Squares38-ZH.pdf)、[搜索源码复核](搜索代码复核.md)和[手算排除](人工复核.md)。Lean 已检查若干独立部分，全量覆盖仍依靠外部穷举。此稿供公开复核，尚未经同行评审。新增[解除底边固定后的变化](解除底边固定.md)及[逐项检查记录](records/checkDelay.log)。
 
+## Check the records in a browser
+
+Download [review38.html](review38.html) and open it locally. It rechecks the construction, initial counts and ten listed contradictions without installing software. To check all 30,615 blocks, select the unextracted [release ZIP](https://github.com/Smart-turtle/squares-1-to-38/releases/download/v1.0.0/MSE-2049089-grid-1218-unified.zip) on that page. Files stay on your device. This verifies saved observations. Running the full search is a separate step. See [what the browser checks](REVIEW.md).
+
+下载[双语核验页](review38.html)后用浏览器打开。可直接选取未解压的全量 ZIP，核对 37 层原始数据，逐步查看十个向量的矛盾。[中文用法](REVIEW.md#中文用法)中说明了核对范围。
+
 ## What remains after projection
 
 After rounding, removing the unit square leaves 26 empty cells in a hypothetical 138 by 138 packing. Compressing one coordinate leads to 9,700,595 admissible sets of squares starting at zero. Only four sets give any complete vectors in the projection search.
