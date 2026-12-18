@@ -1,0 +1,27 @@
+minimum, roots, corner-feasible roots, first groups
+14 1361 1361 66430
+15 878 878 53585
+16 569 569 41916
+17 363 363 32338
+18 237 237 24933
+19 165 165 20263
+20 129 129 19119
+21 97 97 17787
+22 68 68 15569
+23 37 37 10631
+24 15 15 5353
+25 3 3 1374
+27 1 1 383
+28 1 1 447
+29 2 2 1056
+30 3 3 1913
+31 4 0 0
+32 3 0 0
+33 1 0 0
+Matched 313097 distinct branches at 3929 of 3937 roots.
+Maximum per root 666
+Simultaneous endings 167437
+Entire half-budget consumed by next ending 1297
+Several possible bottom endpoints 312319
+Branch records SHA-256 6201b032b8abb0e2aaa4f337e720c01806b763f69c5b689dd3a0f37ec4980794
+All ten terminal paths retained at the first event.

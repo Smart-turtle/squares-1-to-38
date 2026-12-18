@@ -56,6 +56,10 @@ A single surviving root can be reproduced with `python -B prove38.py --case 1567
 
 The SHA-256 of the exact search program is `8d05d9499cb2bc4874cffbebbe59eae19e2ac5b00c0ace4ed0654f07dcbd37fd`. The [run manifest](records/parts.json) describes the archived run. Thread scheduling can change raw block order, so compare counts and vectors in canonical order.
 
+## Check the first branching step
+
+For all 3,937 roots with minimum at least 14, a [direct subset calculation](FIRST.md) gives the exact first choices. Run `python -I -S -B -X utf8 checkFirst38.py` to compare all 313,097 branches with an instrumented build. This includes simultaneous endings and the ten known paths. See the [results](records/first38.log) and [中文推导](FIRST.md#大首组的首次分支).
+
 ## A separate replay with a smaller first-half budget
 
 A fixed bottom-chain member can move earlier only if $14\le a\le23$ and $D(69)\le25-a$. The [proof of the bound](DELAY.md) also gives a precise split of the remaining formalization. A [separate run](records/low38.log) used the unmodified search library with **only the half-budget changed**. It covered all 3,904 initial sets in that range, plus 18 sets for $a=24,25$. No terminal vector survived any of the 270,969,958,469 events. These event counts belong to a restricted rerun and should not be added to the full-run count.
