@@ -88,6 +88,7 @@ Each file in [lean](lean) stands on its own in a Lean 4.33.1 project with matchi
 - [Ten38.lean](lean/Ten38.lean) excludes the ten listed vectors by full-column contacts.
 - [Head38.lean](lean/Head38.lean) shows that a packing in 138 would require a sixth minimal prefix. The bound of five is an explicit premise in its final implication.
 - [Delay38.lean](lean/Delay38.lean) proves the local movement bounds, the invariance of the first 69 columns when releasing the chain, and a split of the remaining coverage problem. See the [derivation and extra tests](DELAY.md).
+- [Strip38.lean](lean/Strip38.lean) treats the case with two changing four-square walls. It derives 38 possible sequences in a narrow strip, with further restrictions when side 15 occurs. Separate external searches exclude the resulting profiles. See [proof and reproduction](STRIP.md) or [中文说明](双向变化后的九行.md).
 
 Download and open the self-contained HTML files locally to [inspect 139](figures/packing139.html), [explore the 138 subproblems](figures/packing138.html) or [trace the order contradictions](figures/columns.html).
 

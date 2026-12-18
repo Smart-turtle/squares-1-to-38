@@ -1,0 +1,9 @@
+Verified source and log digests, 46 saved axiom reports.
+First nine rows 38 paths, 13 sets, 304 horizontal arrangements, 116 distinct profiles.
+Paid cells and path counts [(2, 1), (3, 1), (4, 3), (5, 1), (6, 5), (8, 7), (9, 6), (10, 14)]
+After side 15, lower side 36 row-68 groups and multiplicities [((), 4870), ((4,), 400), ((6,), 540)]
+After side 15, lower side 37 row-68 groups and multiplicities [((), 3952), ((4,), 362), ((6,), 380)]
+Direct placement tests 1135 positive, 865 negative
+Event 232 rejected, 6508487 visits, 15753216 group calls.
+Wave 232 rejected, 6384408 visits, 37207127 group calls.
+Only the case of two changing four-square walls is addressed.
