@@ -74,6 +74,22 @@ A single surviving root can be reproduced with `python -B prove38.py --case 1567
 
 The SHA-256 of the exact search program is `8d05d9499cb2bc4874cffbebbe59eae19e2ac5b00c0ace4ed0654f07dcbd37fd`. The [run manifest](records/parts.json) describes the archived run. Thread scheduling can change raw block order, so compare counts and vectors in canonical order.
 
+## A second build for all small initial minima
+
+A clean run with the generic build of [prove38.py](prove38.py) covered **all 9,696,658 roots of minima 2 through 13**. It recorded 307,176,072,811 events and no vectors. Removing the host-specific `-march=native` flag changes compilation. The algorithm and source remain the same. The event count for each root agreed with the archived run after rearranging the 26,678 blocks by starting index.
+
+Run `python -I -S -B -X utf8 checkSmallRun38.py` to check the [transcript](records/generic-small.log) against independently generated mask lists and the archived digests. For a fresh search use the following commands with a new output directory and [the extracted archive](https://github.com/Smart-turtle/squares-1-to-38/releases/tag/v1.0.0).
+
+~~~sh
+python -B -X utf8 prove38.py --lo 2 --hi 13 --generic --threads 11 --out small-new > small-new.log
+python -I -S -B -X utf8 checkResults.py --partial small-new
+python -I -S -B -X utf8 checkSmallRun38.py --log small-new.log --generic small-new --original MSE38/whole/a02-13
+~~~
+
+See the [layer comparison](records/generic-small-compare.log) and [direct comparison of individual counters](records/checkSmallRun38.log). Redirect standard output in UTF-8. The remaining 3,937 roots use a different wall condition and account for most of the events.
+
+首组最小边长为 2 至 13 时，取消针对本机的编译优化后，从空目录算出的 9,696,658 个事件计数逐个与存档相等。两次计算使用同一份源码。这批首组占全部首组的 99.96%，只占全部搜索事件的 5.52%。
+
 ## Recompute the four roots with terminal vectors
 
 Using the same solver without the host-specific `-march=native` optimization, four clean single-thread runs reproduced **114,527,518,759 events and the same ten vectors**. These roots were chosen because the full run returned vectors there. They provide a cross-check of these outputs, without testing the other roots.

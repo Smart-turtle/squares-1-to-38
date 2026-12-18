@@ -1,0 +1,49 @@
+139 verified: 38 squares, 703 disjoint pairs, 302 units uncovered
+minimum 2 masks 5706275 mask SHA256 cfb02f6bc4d1739dd53727f6654f09b3eb0b9b66b3aa5f170c0a3958af77f023 blocks left 2787
+finished 2 masks 5706275 events 4983087080 leaves 0 counts SHA256 e4b28090387a452d55824caf03129b2b7278968f776c560934d96c2bcc223bd6
+minimum 3 masks 2210399 mask SHA256 34032c4caf6cfb00c1a15ed4c15b67a34887a9acba3c2f94cfc0a32246035e98 blocks left 2159
+finished 3 masks 2210399 events 3539857821 leaves 0 counts SHA256 45295e2cbbe83cf581ac91d612b21a11000ec4d1eaeaea2177ec128c9bfa7e5e
+minimum 4 masks 957680 mask SHA256 c1de10ce0a8037f4cdc988528aff8af838c6bc84498df58588b582b131b964d8 blocks left 1871
+finished 4 masks 957680 events 5786816278 leaves 0 counts SHA256 3ed4263a5909160d489051571f340e34edbda9588f46e5a9d06424672d660cae
+minimum 5 masks 398839 mask SHA256 05c8aaef6c2a248a0082bfbaa51c503b210de36d9dddb9737ee1d86c90fd633f blocks left 1558
+finished 5 masks 398839 events 7578758910 leaves 0 counts SHA256 418fcb5ee4b27ba917fbf95e0aa4278a1ea6a31075293af2095e80100d7dc9e4
+minimum 6 masks 220575 mask SHA256 7971c042aa0dcb584c9803442926fbb2f089e090ea6ebd10d369c4c032af0d3b blocks left 1724
+finished 6 masks 220575 events 9445947232 leaves 0 counts SHA256 6f3d83534852a75a7489e578c17d01c0c9ac05e3549ccbfac19d206cce3cf245
+minimum 7 masks 85488 mask SHA256 12e96a5306fd268f5b9170f813538f3d4f11a19be026358b92b2c4e5852456b7 blocks left 891
+finished 7 masks 85488 events 10754148108 leaves 0 counts SHA256 1a24acada0551ff3864c93403d9ae810b348b3d3ad1201986d874f0f4d57cf17
+minimum 8 masks 49385 mask SHA256 9ad81f7c1c400778e5c483ad0a8da52c82a354df0b9b896991de5fc30fc2db2d blocks left 1544
+finished 8 masks 49385 events 11536036408 leaves 0 counts SHA256 0e794006330c9c902583bd2a29244ed273ce51a2633a4fa91e1b9ddf1a361642
+minimum 9 masks 29104 mask SHA256 09033d5db7956b6b9a698b2e1ac96a1e8ee5a30b9a3b60bc40068f2a864634b2 blocks left 1819
+remaining blocks 9 258
+finished 9 masks 29104 events 15659679263 leaves 0 counts SHA256 4133af5506eeb592949e637c1e3e05965e7c914f3895758f31d2db44f36f4ca3
+minimum 10 masks 17469 mask SHA256 b997199dba25e88d54d2feba2b092c9b8bd93e14ed0c2908694f769752b77178 blocks left 2184
+remaining blocks 10 959
+finished 10 masks 17469 events 24379069006 leaves 0 counts SHA256 7c967f4223b2129538334b346e73f164583f608fa7ccfac6602eb0767c3c7664
+minimum 11 masks 10662 mask SHA256 beab91f239c51e5c3d6b8867d053bbf9a7566a10938e80d91f3af4d637f2428a blocks left 2666
+remaining blocks 11 1844
+remaining blocks 11 1016
+remaining blocks 11 424
+finished 11 masks 10662 events 43436761750 leaves 0 counts SHA256 58627b857ca7adf0c9f1e5ba6f70de0d66f366556ffa3091144db35c6bd1df23
+minimum 12 masks 6615 mask SHA256 9f6c7c33f58af9f1f1d247414f3159e6fe57a2622ce837b46ac281957b7392a0 blocks left 3308
+remaining blocks 12 2874
+remaining blocks 12 2401
+remaining blocks 12 1941
+remaining blocks 12 1528
+remaining blocks 12 1112
+remaining blocks 12 694
+remaining blocks 12 275
+finished 12 masks 6615 events 66356814205 leaves 0 counts SHA256 9db5917d7b93fb3af31c25f73d305f75afd4e4f01ade911b7ba55b1d433b5896
+minimum 13 masks 4167 mask SHA256 dfd8da116fe718a04ab2f17d439ea744c6c09b21eb2c48156e27740d01721407 blocks left 4167
+remaining blocks 13 3856
+remaining blocks 13 3493
+remaining blocks 13 3164
+remaining blocks 13 2762
+remaining blocks 13 2416
+remaining blocks 13 2080
+remaining blocks 13 1724
+remaining blocks 13 1380
+remaining blocks 13 985
+remaining blocks 13 572
+remaining blocks 13 240
+finished 13 masks 4167 events 103719096750 leaves 0 counts SHA256 889deebcbb00c1a5dd91aab80fb15c9d0735de9aee9595e0b3836decbd5b8f94
+exhausted minima 2 through 13 masks 9696658 events 307176072811 leaves 0
