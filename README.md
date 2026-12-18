@@ -93,6 +93,17 @@ For the 9,696,658 roots with minimum at most 13, run `python -I -S -B -X utf8 ch
 
 For the 3,937 roots with minimum at least 14, a [direct subset calculation](FIRST.md) gives the exact first choices. Run `python -I -S -B -X utf8 checkFirst38.py` to compare all 313,097 branches with an instrumented build. This includes simultaneous endings and the ten known paths. See the [results](records/first38.log) and [中文推导](FIRST.md#大首组的首次分支).
 
+## Check the second branching step
+
+[Two further tests](SECOND.md) compare all **52,667,114** groups visited at the next release. They also check why the search skips 857,767 local candidates when it discards all children at once. Each test compiles a temporary recorder, stops at the second choice and compares the result with a Python calculation from the initial sizes.
+
+~~~sh
+python -I -S -B -X utf8 checkSecond38.py
+python -I -S -B -X utf8 checkSmallSecond38.py
+~~~
+
+[第二次分支的逐项核查](SECOND.md#第二次分支的逐项核查)覆盖全部首组，包含空选择和多块同时结束的情形。两次分支以后的搜索仍需另行验证。
+
 ## A separate replay with a smaller first-half budget
 
 A fixed bottom-chain member can move earlier only if $14\le a\le23$ and $D(69)\le25-a$. The [proof of the bound](DELAY.md) also gives a precise split of the remaining formalization. A [separate run](records/low38.log) used the unmodified search library with **only the half-budget changed**. It covered all 3,904 initial sets in that range, plus 18 sets for $a=24,25$. No terminal vector survived any of the 270,969,958,469 events. These event counts belong to a restricted rerun and should not be added to the full-run count.
