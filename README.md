@@ -117,6 +117,12 @@ python -B -X utf8 prove38.py --generic --threads 1 --case 378493992960 > transcr
 python -I -S -B -X utf8 checkGeneric38.py --directory transcripts
 ~~~
 
+## Recompute a costly root in smaller parts
+
+[Split the first or second choice](SPLIT.md) across workers, rebuild the event count and compare the outputs. Run `python -I -S -B -X utf8 checkSplit38.py` to check the saved examples and all 3,937 large-root counters against the 25 layer digests. The long examples also exercise Clang's undefined behaviour checks. A separate [partition comparison](SPLIT.md#does-splitting-omit-a-job) checks all first and second group lists. These reruns use the same C++ search text.
+
+[拆分复算](SPLIT.md#拆开最费时的首组)允许多个线程分担同一个首组。表中列出每个示例的最大分支和事件数。完成的分支数与剩余耗时并不成比例。
+
 ## Check the first branching step
 
 The two commands described here cover the first event at **all 9,700,595 roots**. They neither require a saved run nor search beyond this event.
