@@ -56,6 +56,29 @@ A single surviving root can be reproduced with `python -B prove38.py --case 1567
 
 The SHA-256 of the exact search program is `8d05d9499cb2bc4874cffbebbe59eae19e2ac5b00c0ace4ed0654f07dcbd37fd`. The [run manifest](records/parts.json) describes the archived run. Thread scheduling can change raw block order, so compare counts and vectors in canonical order.
 
+## Recompute the four roots with terminal vectors
+
+Using the same solver without the host-specific `-march=native` optimization, four clean single-thread runs reproduced **114,527,518,759 events and the same ten vectors**. These roots were chosen because the full run returned vectors there. They provide a cross-check of these outputs, without testing the other roots.
+
+| Root | Events | Vectors | Transcript |
+|---:|---:|---:|---|
+| 156766961664 | 2,756,464,077 | 1 | [17](records/generic-17.log) |
+| 22017998848 | 12,300,229,910 | 2 | [21](records/generic-21A.log) |
+| 3800039424 | 10,909,993,089 | 6 | [23](records/generic-23.log) |
+| 378493992960 | 88,560,831,683 | 1 | [29A](records/generic-29A.log) |
+
+Run `python -I -S -B -X utf8 checkGeneric38.py` for a quick [transcript check](records/checkGeneric38.log) without compiling. It computes full columns cell by cell, intersects subset sums for each square's height, and removes heights with no supporting neighbour. Reflection allows the centre of square 14 to lie at or below height 69. This final test uses only the forced vertical tilings. It retains both projections of the feasible layout omitting side 6.
+
+For a fresh computation, make an empty directory named `transcripts`. Redirect standard output as UTF-8. The four search commands may take hours.
+
+~~~sh
+python -B -X utf8 prove38.py --generic --threads 1 --case 156766961664 > transcripts/generic-17.log
+python -B -X utf8 prove38.py --generic --threads 1 --case 22017998848 > transcripts/generic-21A.log
+python -B -X utf8 prove38.py --generic --threads 1 --case 3800039424 > transcripts/generic-23.log
+python -B -X utf8 prove38.py --generic --threads 1 --case 378493992960 > transcripts/generic-29A.log
+python -I -S -B -X utf8 checkGeneric38.py --directory transcripts
+~~~
+
 ## Check the first branching step
 
 The two commands described here cover the first event at **all 9,700,595 roots**. They neither require a saved run nor search beyond this event.

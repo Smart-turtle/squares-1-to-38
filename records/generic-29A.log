@@ -1,0 +1,7 @@
+139 verified: 38 squares, 703 disjoint pairs, 302 units uncovered
+minimum 29 masks 1 mask SHA256 434fded6e917a964caa92911f0cd4ca3728d3456a99bbc4fee08d8a78da0351b blocks left 1
+projection 378493992960 108 66 48 105 29 110 67 66 38 106 36 66 79 93 92 75 48 86 66 117 116 29 67 91 79 52 38 0 108 36 106 105 35 0 0 69 0
+incompatible full columns 378493992960 0 31 36 38 49 52 67 69 76 80 91 93 109 110 117
+remaining blocks 29 0
+finished 29 masks 1 events 88560831683 leaves 1 counts SHA256 ebcbc4738d97b703d9fdbc6a3115299504c6e24733bb4d49654e96be21d2d76a
+exhausted case 378493992960 masks 1 events 88560831683 leaves 1
