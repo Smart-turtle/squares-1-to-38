@@ -2,11 +2,11 @@
 
 **The minimum side is 139 for axis-parallel packing.** This repository presents a computer-assisted proof for one square of each integer side from 1 through 38. Coordinates and the container side may be real. Boundaries may touch. Arbitrary rotations are outside the model.
 
-[English paper (10 pages)](paper/Squares38-EN.pdf) · [Chinese paper (18 pages)](paper/Squares38-ZH.pdf) · [Short proof](PROOF.md) · [Full search](prove38.py) · [Release and raw records](https://github.com/Smart-turtle/squares-1-to-38/releases/tag/v1.0.0)
+[English paper (10 pages)](paper/Squares38-EN.pdf) · [Chinese paper (18 pages)](paper/Squares38-ZH.pdf) · [Short proof](PROOF.md) · [Full search](prove38.py) · [Release and raw records](https://github.com/Smart-turtle/squares-1-to-38/releases/tag/v1.0.0) · [Software Heritage](https://archive.softwareheritage.org/swh:1:dir:b8cad9a01a2f5b908386c3e845f698cd368e7fd4) · [Verify the archive](ARCHIVE.md)
 
 **Status.** Research manuscript for independent review. The exclusion of 138 uses external exhaustive computation. Lean checks individual mathematical results, including the construction and terminal exclusions. A kernel proof of the entire enumeration is still missing. This project has no peer-review or formal-judge acceptance to report. OpenAI Codex assisted substantially with the mathematics, programming, verification and writing.
 
-**中文**　允许实坐标和边界接触，方块各边与容器平行。计算机辅助证明给出最小边长 139。可先读[中文论文](paper/Squares38-ZH.pdf)、[搜索源码复核](搜索代码复核.md)和[手算排除](人工复核.md)。Lean 已检查若干独立部分，全量覆盖仍依靠外部穷举。此稿供公开复核，尚未经同行评审。新增[解除底边固定后的变化](解除底边固定.md)及[逐项检查记录](records/checkDelay.log)。
+**中文**　允许实坐标和边界接触，方块各边与容器平行。计算机辅助证明给出最小边长 139。可先读[中文论文](paper/Squares38-ZH.pdf)、[搜索源码复核](搜索代码复核.md)和[手算排除](人工复核.md)。Lean 已检查若干独立部分，全量覆盖仍依靠外部穷举。此稿供公开复核，尚未经同行评审。[798 个文件的独立存档](https://archive.softwareheritage.org/swh:1:dir:b8cad9a01a2f5b908386c3e845f698cd368e7fd4)可[离线核对](ARCHIVE.md#怎样核验存档)。另见[解除底边固定后的变化](解除底边固定.md)及[逐项检查记录](records/checkDelay.log)。
 
 ## Check the records in a browser
 
