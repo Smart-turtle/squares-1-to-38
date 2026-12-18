@@ -1,0 +1,224 @@
+{
+  "2": {
+    "roots": 5706275,
+    "events": 4983087080,
+    "vectors": 0,
+    "counts_sha256": "e4b28090387a452d55824caf03129b2b7278968f776c560934d96c2bcc223bd6"
+  },
+  "3": {
+    "roots": 2210399,
+    "events": 3539857821,
+    "vectors": 0,
+    "counts_sha256": "45295e2cbbe83cf581ac91d612b21a11000ec4d1eaeaea2177ec128c9bfa7e5e"
+  },
+  "4": {
+    "roots": 957680,
+    "events": 5786816278,
+    "vectors": 0,
+    "counts_sha256": "3ed4263a5909160d489051571f340e34edbda9588f46e5a9d06424672d660cae"
+  },
+  "5": {
+    "roots": 398839,
+    "events": 7578758910,
+    "vectors": 0,
+    "counts_sha256": "418fcb5ee4b27ba917fbf95e0aa4278a1ea6a31075293af2095e80100d7dc9e4"
+  },
+  "6": {
+    "roots": 220575,
+    "events": 9445947232,
+    "vectors": 0,
+    "counts_sha256": "6f3d83534852a75a7489e578c17d01c0c9ac05e3549ccbfac19d206cce3cf245"
+  },
+  "7": {
+    "roots": 85488,
+    "events": 10754148108,
+    "vectors": 0,
+    "counts_sha256": "1a24acada0551ff3864c93403d9ae810b348b3d3ad1201986d874f0f4d57cf17"
+  },
+  "8": {
+    "roots": 49385,
+    "events": 11536036408,
+    "vectors": 0,
+    "counts_sha256": "0e794006330c9c902583bd2a29244ed273ce51a2633a4fa91e1b9ddf1a361642"
+  },
+  "9": {
+    "roots": 29104,
+    "events": 15659679263,
+    "vectors": 0,
+    "counts_sha256": "4133af5506eeb592949e637c1e3e05965e7c914f3895758f31d2db44f36f4ca3"
+  },
+  "10": {
+    "roots": 17469,
+    "events": 24379069006,
+    "vectors": 0,
+    "counts_sha256": "7c967f4223b2129538334b346e73f164583f608fa7ccfac6602eb0767c3c7664"
+  },
+  "11": {
+    "roots": 10662,
+    "events": 43436761750,
+    "vectors": 0,
+    "counts_sha256": "58627b857ca7adf0c9f1e5ba6f70de0d66f366556ffa3091144db35c6bd1df23"
+  },
+  "12": {
+    "roots": 6615,
+    "events": 66356814205,
+    "vectors": 0,
+    "counts_sha256": "9db5917d7b93fb3af31c25f73d305f75afd4e4f01ade911b7ba55b1d433b5896"
+  },
+  "13": {
+    "roots": 4167,
+    "events": 103719096750,
+    "vectors": 0,
+    "counts_sha256": "889deebcbb00c1a5dd91aab80fb15c9d0735de9aee9595e0b3836decbd5b8f94"
+  },
+  "14": {
+    "roots": 1361,
+    "events": 130365079726,
+    "vectors": 0,
+    "counts_sha256": "5e779ba3a21207d93e155e362134f3e32baa4e0cc85ff8a947a4120cc5bb9690"
+  },
+  "15": {
+    "roots": 878,
+    "events": 190519412151,
+    "vectors": 0,
+    "counts_sha256": "59708802506462237388c9d5afa0d7e4b9739b2f785783b58ca4094d02859c2c"
+  },
+  "16": {
+    "roots": 569,
+    "events": 284345717614,
+    "vectors": 0,
+    "counts_sha256": "988d3018f4dd00be5a70846b1a7d67edc1b1a2d7f6b91d724ee544d5c1a8bb13"
+  },
+  "17": {
+    "roots": 363,
+    "events": 414889432154,
+    "vectors": 1,
+    "counts_sha256": "7a727e6e6a163f436f50da11bd7cbd00ac9399d7711831c39fc4427de122aa55"
+  },
+  "18": {
+    "roots": 237,
+    "events": 474557340381,
+    "vectors": 0,
+    "counts_sha256": "a353619a6ad27875bc566893aeb5006cc41d2ac26102836b0853d8d622fbdb74"
+  },
+  "19": {
+    "roots": 165,
+    "events": 621436067178,
+    "vectors": 0,
+    "counts_sha256": "64c8ecaec185e550c230cd3ed694ee6329f8f05d1253ba3df822779a0e46ffae"
+  },
+  "20": {
+    "roots": 129,
+    "events": 697244581236,
+    "vectors": 0,
+    "counts_sha256": "f988e69fdd86e2c0ec049f3e9cab8216cbc312b787a3336f081f7dc61b35d81c"
+  },
+  "21": {
+    "roots": 97,
+    "events": 705900558270,
+    "vectors": 2,
+    "counts_sha256": "e04646cfcc1160a43984f2a590aa0dfe0ee22d420d93e838a5a900cb994d2867"
+  },
+  "22": {
+    "roots": 68,
+    "events": 608507574753,
+    "vectors": 0,
+    "counts_sha256": "80ef120df11bd7af69802bb0dc1be7b5478bfeb70b6308a9b14b444148b6706e"
+  },
+  "23": {
+    "roots": 37,
+    "events": 335491138865,
+    "vectors": 6,
+    "counts_sha256": "4e76c3d0f54c29eeb09160f28f5b4cafdb1f3a5f16c5ba376083fd73b3014b21"
+  },
+  "24": {
+    "roots": 15,
+    "events": 108345363153,
+    "vectors": 0,
+    "counts_sha256": "a09cb6fc9fdafbc78821717ffa311d3438a759215b2e83a7a8aa3613ef1e33a8"
+  },
+  "25": {
+    "roots": 3,
+    "events": 20201766562,
+    "vectors": 0,
+    "counts_sha256": "78eb5420c3fbeb45a75794386e8d4d5038fd1bdb2a21fd8cca1b9f13302145b4"
+  },
+  "26": {
+    "roots": 0,
+    "events": 0,
+    "vectors": 0,
+    "counts_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "27": {
+    "roots": 1,
+    "events": 62749541967,
+    "vectors": 0,
+    "counts_sha256": "39053d403feec971812ea96eb2cc5b51c22b9e5c267de082927f90bf48ea851c"
+  },
+  "28": {
+    "roots": 1,
+    "events": 70573460139,
+    "vectors": 0,
+    "counts_sha256": "803375ddf8fc8b8d430298e61e2789ac50e0872ea7ab96bc79a23f4977dd2488"
+  },
+  "29": {
+    "roots": 2,
+    "events": 197613241035,
+    "vectors": 1,
+    "counts_sha256": "5d82a73994fda36852375e71811831e80062e170ac33baa23ea841b30f74d85c"
+  },
+  "30": {
+    "roots": 3,
+    "events": 331726209233,
+    "vectors": 0,
+    "counts_sha256": "0dfb125ae812e67d3c60d75d08473fe612d66cde231a71aa85bdfe018b0ae2fa"
+  },
+  "31": {
+    "roots": 4,
+    "events": 4,
+    "vectors": 0,
+    "counts_sha256": "5e4ffd7d196e150659e625599778aa9c37538bb184fce71b42b1d5b339f2aeec"
+  },
+  "32": {
+    "roots": 3,
+    "events": 3,
+    "vectors": 0,
+    "counts_sha256": "605390e5a369ee568b19ead1733af824c7c1d286d7d24b86283238fc44a99334"
+  },
+  "33": {
+    "roots": 1,
+    "events": 1,
+    "vectors": 0,
+    "counts_sha256": "7c9fa136d4413fa6173637e883b6998d32e1d675f88cddff9dcbcf331820f4b8"
+  },
+  "34": {
+    "roots": 0,
+    "events": 0,
+    "vectors": 0,
+    "counts_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "35": {
+    "roots": 0,
+    "events": 0,
+    "vectors": 0,
+    "counts_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "36": {
+    "roots": 0,
+    "events": 0,
+    "vectors": 0,
+    "counts_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "37": {
+    "roots": 0,
+    "events": 0,
+    "vectors": 0,
+    "counts_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "38": {
+    "roots": 0,
+    "events": 0,
+    "vectors": 0,
+    "counts_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

@@ -1,0 +1,454 @@
+% This source is distributed as an unsigned research manuscript.
+% Before personal submission, the responsible human author(s) should
+% check all results, complete the author line, and review the disclosures.
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+
+\usepackage{microtype,graphicx,booktabs,array,enumitem,xcolor,fancyhdr}
+\usepackage[colorlinks=true,bookmarksnumbered=true]{hyperref}
+\definecolor{ink}{HTML}{17364B}
+\definecolor{accent}{HTML}{096661}
+\hypersetup{linkcolor=accent,citecolor=accent,urlcolor=accent,
+pdftitle={Packing squares of sides 1 through 38 in a square},
+pdfsubject={A computer-assisted proof for axis-parallel packing},
+pdfauthor={}}
+\newcommand{\humanAuthors}{}
+\newcommand{\project}{\href{https://github.com/Smart-turtle/squares-1-to-38}{\texttt{Smart-turtle/squares-1-to-38}}}
+\newcommand{\release}{\href{https://github.com/Smart-turtle/squares-1-to-38/releases/tag/v1.0.0}{version 1.0.0}}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\topic}[1]{\par\medskip\noindent{\bfseries\color{ink}#1.}\enspace}
+\newcommand{\capline}[1]{\par\smallskip{\small\noindent #1\par}}
+\newcommand{\subsets}{\mathcal S}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem*{result}{Computational result}
+\newtheorem*{claim}{Claim}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Packing squares of sides 1 through 38}
+\fancyhead[R]{\small\sffamily\color{accent}Axis-parallel packing}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{1.12em}\setlength{\parskip}{2.6pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=*}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\sffamily\small\color{accent}RESEARCH MANUSCRIPT \quad / \quad 18 DECEMBER 2026\par}
+\vspace{14pt}
+{\fontsize{23}{27}\selectfont\bfseries\color{ink}Packing squares of sides 1 through 38\\in a square\par}
+\ifx\humanAuthors\empty\else\medskip\humanAuthors\par\fi
+\end{center}
+
+\begin{abstract}
+We give a computer-assisted proof that one axis-parallel square of each integer side from 1 through 38 requires a square of side at least 139, even with real coordinates. We give a matching packing. After a grid reduction and the removal of the unit square, only 26 cells would be vacant in a square of side 138. We use this small budget to compress one coordinate while preserving inequalities that link the compressed schedule to the original packing. An exhaustive search over \(9\,700\,595\) initial sets produces ten horizontal start vectors. Nineteen comparisons of vertical sections rule out all ten by hand. The programs, outputs and partial Lean proofs are public. The exhaustive search is an external part of the proof.
+\end{abstract}
+
+\section{The packing problem}
+Let $L(n)$ denote the least real side of a square containing translates of the squares $[0,s]^2$ for $s=1,\ldots,n$ with pairwise disjoint interiors. The sides are parallel to the axes. Sharing a boundary point or a segment is allowed. The container may touch the squares. Arbitrary rotations are outside this model.
+
+\begin{theorem}\label{thm}
+$L(38)=139$. In fact the squares of sides $2,\ldots,38$ alone require side 139.
+\end{theorem}
+
+The entry for $n=38$ in OEIS A005842 \cite{oeis} is 139, with optimality left unsettled in the comments. Friedman \cite{friedman} displays a packing giving the upper bound. In the introduction to their paper on a covering problem, D\'osa, L\'angi and Tuza \cite{dosa} also list 38 among the unresolved cases for packing by translates. Pegg \cite{pegg} asks whether side 138 suffices and asks about the shorter ranges beginning at 9 and at 8. Those two ranges do fit, as illustrated by Vol Case \cite{vol}. Section~\ref{witness} supplies coordinates that also cover the range beginning at 7.
+
+The difficulty is the narrow difference between the area bound and a known construction. The 38 squares have combined area $19\,019$, whereas $138^2=19\,044$. To improve the known packing by one unit, a layout could leave only 25 vacant cells after rounding. Dropping side 1 gives a more convenient budget of 26 without changing the decision problem. An integral packing of the other 37 squares would leave vacant unit cells, any one of which would accommodate side 1.
+
+\topic{Method}
+Huang and Korf \cite{huang} separate the choice of horizontal and vertical coordinates in rectangle packing. Hougardy \cite{houg} studies exact algorithms for dense instances. Here we relax horizontal placement to a cumulative scheduling problem. Compression may destroy geometric realizability. We retain a coordinatewise comparison with the true placement, so that prefix area can later force selected vertical sections. In particular we never infer that the compressed rectangles themselves form a packing.
+
+\topic{What requires computation}
+Sections~\ref{compact}--\ref{bounds} justify the search. The finite result is recorded in Section~\ref{computation}. Sections~\ref{force} and~\ref{end} give a geometric check on its output. Section~\ref{reproduction} separates recomputation from checks of the archived data. The source and supporting files are available from \project.
+
+\clearpage
+\section{Coordinates for the upper bound}\label{witness}
+Each pair below is the lower-left corner $(x_s,y_s)$ of square $s$. The column marked 138 omits side 6. The two columns of coordinates specify different arrangements.
+\begin{center}
+\begin{minipage}{.495\linewidth}
+\centering
+\includegraphics[width=.97\linewidth]{packing.pdf}
+\capline{\textbf{Figure 1.} A packing in 139. Labels give the side lengths for $s\ge4$. White regions are vacant.}
+\end{minipage}\hfill
+\begin{minipage}{.488\linewidth}
+\centering\small
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.11}
+\begin{tabular}{@{}rccrcc@{}}
+\toprule
+$s$ & 138 & 139 & $s$ & 138 & 139 \\
+\midrule
+1 & $(25,108)$ & $(67,0)$ & 20 & $(118,90)$ & $(119,91)$ \\
+2 & $(108,110)$ & $(64,89)$ & 21 & $(24,87)$ & $(24,88)$ \\
+3 & $(56,91)$ & $(119,88)$ & 22 & $(23,65)$ & $(23,65)$ \\
+4 & $(85,109)$ & $(56,91)$ & 23 & $(0,65)$ & $(0,65)$ \\
+5 & $(90,108)$ & $(85,109)$ & 24 & $(0,88)$ & $(0,89)$ \\
+6 & $\cdot$ & $(90,107)$ & 25 & $(85,113)$ & $(86,114)$ \\
+7 & $(56,83)$ & $(88,100)$ & 26 & $(0,112)$ & $(0,113)$ \\
+8 & $(87,100)$ & $(56,83)$ & 27 & $(79,73)$ & $(80,73)$ \\
+9 & $(78,100)$ & $(79,100)$ & 28 & $(110,110)$ & $(111,111)$ \\
+10 & $(108,100)$ & $(109,101)$ & 29 & $(56,109)$ & $(56,110)$ \\
+11 & $(45,83)$ & $(45,84)$ & 30 & $(26,108)$ & $(26,109)$ \\
+12 & $(106,88)$ & $(107,89)$ & 31 & $(32,34)$ & $(32,34)$ \\
+13 & $(95,100)$ & $(96,101)$ & 32 & $(0,33)$ & $(0,33)$ \\
+14 & $(45,94)$ & $(45,95)$ & 33 & $(0,0)$ & $(0,0)$ \\
+15 & $(106,73)$ & $(107,73)$ & 34 & $(33,0)$ & $(33,0)$ \\
+16 & $(63,73)$ & $(64,73)$ & 35 & $(67,0)$ & $(68,0)$ \\
+17 & $(121,73)$ & $(122,73)$ & 36 & $(102,0)$ & $(103,0)$ \\
+18 & $(45,65)$ & $(45,65)$ & 37 & $(101,36)$ & $(102,36)$ \\
+19 & $(59,90)$ & $(60,91)$ & 38 & $(63,35)$ & $(64,35)$ \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{center}
+
+For each side $s$ check $0\le x_s,y_s\le L-s$. For a pair of sides $s,t$ check
+\[
+ x_s+s\le x_t\quad\text{or}\quad x_t+t\le x_s\quad\text{or}\quad
+ y_s+s\le y_t\quad\text{or}\quad y_t+t\le y_s.
+\]
+For the two coordinate lists these tests succeed for all $\binom{38}{2}=703$ pairs in 139 and all $\binom{37}{2}=666$ pairs in 138. The occupied areas are respectively $19\,019$ and $18\,983$. The file \file{quick38.py} checks by marking unit cells, an alternative to pairwise testing.
+
+\topic{How the two arrangements are related}
+In the 138 table keep sides 10 through 38. Increase each $x_s\ge59$ and each $y_s\ge83$ by one. This preserves separation along each axis because the shifts are nondecreasing functions of the old starts. The resulting large squares are exactly those in the 139 table. The smaller ones are inserted in the remaining space as shown.
+
+\topic{Rounding}
+If $x+s\le y$ for integer $s$, then $\lfloor x\rfloor+s\le\lfloor y\rfloor$. Flooring both coordinates of each lower-left corner preserves at least one separating inequality for each pair. It also puts every upper endpoint at most $\lfloor L\rfloor$. Thus a packing in any side less than 139 would give an integral packing in 138.
+
+\topic{A consequence for smaller sets}
+Take any subset of the 38 sides omitting some $t\ge6$. If side 6 is needed, use the lower-left corner of the omitted square $t$ in the 138 table and put side 6 there. Discard all unwanted squares. If the total area exceeds $137^2=18\,769$, rounding proves that the minimum is exactly 138. This applies to each range $7,\ldots,38$, $8,\ldots,38$ and $9,\ldots,38$, and to each single omission $6\le t\le15$.
+
+\clearpage
+\section{From a packing to a schedule}\label{compact}
+Suppose there is a packing of $S=\{2,\ldots,38\}$ in side $W=138$. By rounding, take integral coordinates. Throughout the proof use half-open intervals to count unit cells. We have
+\[
+ W^2-\sum_{s=2}^{38}s^2=19\,044-19\,018=26.
+\]
+Reflect, if necessary, in each midline so that the left half and the bottom half each contain at most 13 empty cells. The two choices are independent. Write $x_s$ for the resulting horizontal coordinates.
+
+A job of size $s$ occupies height $s$ for $s$ consecutive columns. Choose integral starts $0\le z_s\le x_s$ minimizing $\sum_s z_s$ subject to the capacity constraint in
+\[
+ g_z(j)=W-\sum_{s:\,z_s\le j<z_s+s}s\ \ge0,\qquad
+ D_z(k)=\sum_{0\le j<k}g_z(j).
+\]
+A minimum exists since $x$ is feasible and there are finitely many choices. For each $k$,
+\begin{equation}\label{area}
+ D_z(k)=Wk-\sum_s s\min\{s,\max(0,k-z_s)\}\le D_x(k).
+\end{equation}
+In particular $D_z(69)\le13$ and $D_z(W)=26$. These statements also hold when some starts are fixed at their true positions.
+
+\begin{lemma}\label{move}
+For a job free to move with $z_s=t>0$, one has $g_z(t-1)<s$. No run of $s$ consecutive columns before $t$ has gap at least $s$ throughout. At least one earlier job ends at $t$.
+\end{lemma}
+\begin{proof}
+Changing just this start to $v<t$ adds load only on $[v,\min(v+s,t))$. If this interval has sufficient capacity the change contradicts minimality. Use $v=t-1$ and the start of any proposed earlier run, respectively. Without an ending at $t$, all jobs active at $t-1$ would still be active, leaving insufficient room for $s$.
+\end{proof}
+
+\topic{The choice of axis}
+First minimize independently in both directions with all jobs free. In each direction the earliest start is zero by Lemma~\ref{move}. Let $A,B$ be the respective sets starting there, with minima $a,b$. Interchange axes to have $a\le b$. No new job starts before the first ending. The first $a\le38$ horizontal gaps are equal, giving
+\begin{equation}\label{root}
+ 0\le g=W-\sum_{s\in A}s,\qquad ag\le13.
+\end{equation}
+The vertical analogue holds for $B$.
+
+If $a\le13$ we retain the horizontal schedule. Otherwise $a,b\ge14$ and both initial loads must equal $W$. Every $s\in A$ actually has $x_s=0$. A delay by one column would cost at least $s>13$ units in~\eqref{area} at $k=1$. The reverse inclusion follows from $z_s\le x_s$. Thus $A$ and $B$ are exactly the squares along the full left and bottom edges.
+
+They share only the lower-left corner square. If $a=b$ then distinct sizes force it to be square $a$. Its upper and right neighbors are both larger, and their interiors meet just above and to the right of $(a,a)$. Consequently $a<b$.
+
+\topic{Fixing the bottom edge}
+In this large-minimum case return to the true $x$, fix the starts of $B$ there and minimize the rest anew. The full left edge keeps $A$ unchanged. Bottom jobs all have size greater than $a$ and cover $[0,W)$ end to end. Hence every positive start, fixed or free, is an ending. Every job of size at most $a$ is free. This is the schedule used below.
+
+
+\clearpage
+\section{Enumerating horizontal starts}\label{enum}
+The search needs to preserve one normalized schedule for each putative packing. It can keep extra schedules. Call a job \emph{certainly free} if $a\le13$ or its side is at most $a$. For $a\ge14$ this criterion deliberately understates the set of free jobs.
+
+\subsection*{Counting the initial sets}
+For a fixed minimum $a$ and gap $g$ satisfying~\eqref{root}, the other members of $A$ form a subset of $\{a+1,\ldots,38\}$ summing to $138-a-g$. Thus the root count is
+\begin{equation}\label{census}
+ \sum_{a=2}^{38}\sum_{g=0}^{\lfloor13/a\rfloor}
+ [X^{138-a-g}]\prod_{s=a+1}^{38}(1+X^s)=9\,700\,595.
+\end{equation}
+One can check the count with a 139-entry integer array, initially $c_0=1$ and all other entries zero. For $a=38,37,\ldots,2$, add $\sum_g c_{138-a-g}$ to the answer, then update $c_i\gets c_i+c_{i-a}$ for $i=138,\ldots,a$ in descending order. This is multiplication by $1+X^a$ truncated after degree 138.
+
+The implementation enumerates the masks $\sum_{s\in A}2^s$ by excluding and including larger sides in descending order. It checks each mask against~\eqref{root}, requires strict increase in each layer, and checks the cardinality against the independent coefficient count. These conditions certify the root list.
+
+\subsection*{Search recurrence}
+Use the initial set as the starts at zero. Keep a set of unused sides $M$, the current gap, and the total height released at each future ending. In the large-minimum case also keep a set $E$ of possible endpoints of the chain along the bottom edge, initially $A\setminus\{a\}$. Endpoints here are absolute column boundaries. The program stores their offsets.
+
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item If $M$ is empty, account for the unused height until 69 when applicable, including any intervening releases. The overall deficit equals 26 by area. Require $138\in E$ in the large-minimum case. Output the vector if all tests pass.
+\item Otherwise advance from the current start or decision time $t$ to the next ending $u$. If none exists, reject. Charge the constant gap on $[t,u)$, splitting at 69 if necessary. Reject if a budget is exceeded or an unused size exceeds $138-u$.
+\item If the smallest certainly free unused job fits throughout an earlier run of its length ending at $u$, reject by Lemma~\ref{move}. Release all jobs ending at $u$ together. Write $q$ for the available height and $g_-$ for the preceding gap.
+\item In the large-minimum case remove endpoints before $u$. An endpoint $e$ can also be discarded if $138-e$ is no subset sum of unused sizes greater than $a$. If no endpoint remains, reject.
+\item Try every subset $T\subseteq M$ with $\sum_{s\in T}s\le q$, including the empty subset. For $s\in T$ require $s>g_-$ unless $a\ge14$, $u\in E$ and $s>a$. Set $z_s=u$ and add $s$ to the release at $u+s$. In the large-minimum case pass on the endpoints
+\[
+ \{e\in E:e>u\}\ \cup\
+ \{u+s:s\in T,\ s>a,\ u\in E\}.
+\]
+Reject an empty endpoint set in this case. Recurse with $M\setminus T$ and gap $q-\sum_{s\in T}s$.
+\end{enumerate}
+
+\clearpage
+\section{Why pruning preserves the required branch}\label{bounds}
+
+\begin{lemma}\label{retention}
+Before the extra tests below, the recurrence of Section~\ref{enum} retains the normalized schedule of Section~\ref{compact}.
+\end{lemma}
+\begin{proof}
+Follow its starts in increasing time. Each positive start occurs at an ending, although some endings need no starts. The budget tests follow from~\eqref{area}, and Lemma~\ref{move} gives the restrictions on movable jobs. In the large-minimum case follow the actual bottom chain. Its current endpoint is at least the next ending. Its remaining suffix is a sum of distinct, still unused bottom sides. At that endpoint the true successor extends the chain, and any bottom job needing the exception in step 5 can therefore use it. Induction preserves this chain up to 138. Enumerating simultaneous starts in increasing order of size reaches each subset once, by stopping after its last member. The time strictly increases even if the subset is empty.
+\end{proof}
+
+We describe the additional early rejections used by \file{prove38.py}. Each estimates a necessary cost or tests a necessary condition. Estimates for the same holes are tested separately. Missing a rejection is harmless for coverage.
+
+\subsection*{Subset sums and the first gap}
+For a set of sides $P$ put $\subsets(P)=\{\sum_{s\in T}s:T\subseteq P\}$ and
+\[
+ f(P,q)=q-\max\{v\in\subsets(P):v\le q\}.
+\]
+If the remaining height is $q$ and further starts at this event must come from $P$, the gap just after the event is at least $f(P,q)$. This persists until at least the earliest remaining scheduled release or the earliest possible ending of a new job. Charge it only up to the relevant budget boundary, 69 or 138. This argument applies again within the subset enumeration, with earlier choices already committed and their releases recorded.
+
+\subsection*{Successive gaps before a new job can end}
+Consider the short interval starting at $u$ and ending at the earlier of the budget boundary and $u+\min M$. On this interval all jobs newly started are still present. The cumulative height they use at any column is a subset sum from $M$, so $f(M,q')$ bounds the gap when the capacity made available so far is $q'$. Charge this bound for each constant segment.
+
+For a stronger test let consecutive segments of lengths $\ell,r$ meet at a release of height $h$. Write $b$ for a lower bound on the first gap. The next gap is the first gap plus $h-U$, where $U\in\subsets(M)$ is the height started at the boundary. If $h$ itself is unattainable, let $\delta,\epsilon$ bound the distances to the nearest attainable sums below and above $h$, respectively. The two possible directions give costs at least
+\[
+ \ell b+r(b+\delta)\quad\text{or}\quad \ell\max(b,\epsilon).
+\]
+In the second case the first gap must permit the increase in load. Reject only if both alternatives exceed the available budget. When moving on, deduct just $\ell b$. This prevents counting the next segment twice.
+
+\subsection*{A pair that must be disjoint}
+Take unused sizes in decreasing order until their sum exceeds 138. Their time intervals cannot all intersect pairwise, since then the latest start would belong to all of them. Let $s<p$ be the two smallest selected sizes. A disjoint pair needs at least $s+p$ columns. Its earlier member must start by $138-s-p$ and needs height at least $s$. Even ignoring every new load, the height released by this deadline, including current capacity, must reach $s$.
+
+\clearpage
+\subsection*{Residues of the column index}
+At a decision time $u$, before adding starts, write $d=138-u$. An old active job that will end at $u+j$ occupies the next $j$ columns. Denote the sum of heights of these jobs by $h_j$. Choose a period $p$ at least as large as every such $j$ and write $d=mp+b$, $0\le b<p$. Group the remaining columns by the residue $i$ of their offset from $u$ modulo $p$.
+
+Each unused job of size $s$ contributes $s\lfloor s/p\rfloor$ to every class and possibly another $s$ when $p\nmid s$. Subtracting the old jobs and the mandatory contributions leaves
+\begin{equation}\label{res}
+ R_i=138(m+\mathbf 1_{i<b})-\sum_{j>i}h_j-
+       \sum_{s\in M}s\lfloor s/p\rfloor,\qquad 0\le i<p .
+\end{equation}
+A negative $R_i$ is impossible. With $P=\{s\in M:p\nmid s\}$ the remaining number of holes is at least $\sum_i f(P,R_i)$. Here the summation is valid because the classes are disjoint. It allows the extra contributions to be chosen independently, which can only weaken the bound.
+
+The program uses $p=\max M$, or the second largest size when $\max M<2p$. In these cases the mandatory contributions are respectively the largest size or the sum of the two largest sizes. The only excluded extra contribution is size $p$. Formula~\eqref{res} is constant between release offsets and the break at $b$. At a shared break both changes must be applied.
+
+\subsection*{Unit-height tracks}
+A feasible schedule can use 138 horizontal tracks. Assign each starting job $s$ any $s$ vacant tracks and keep them until it ends. Contiguity in height is unnecessary. At time $u$, each track has a suffix available to new jobs, of length $D=d$ if free or $D=d-j$ if released at $u+j$. On each such track new jobs use a subset sum from $M$. The sum of $f(M,D)$ over the tracks bounds future holes below.
+
+There is a second count. Charge one item for each new job on each track it uses and one for each empty cell. The total will be $\sum_{s\in M}s$ plus the remaining hole budget. A suffix of length zero costs nothing and length one costs one. A length $D\ge2$ usually costs at least two. A single item is possible only with job $D$, which can give this discount to at most $D$ tracks of that length. A two-item filling requires $D=2$, $D=1+s$ or $D=s+t$ for unused sizes. Allowing $s=t$ is safe for this lower bound. When even this relaxation fails and a single item is impossible, charge three items.
+
+\subsection*{Finite arithmetic}
+The program stores subset sums below 64 as bits. Discarded higher sums never return under a positive shift. If an upper neighbor is absent, 64 is a safe lower bound on it. In~\eqref{res}, for a large capacity $R<T=\sum P$ one can instead look for the least complement sum at least $T-R$. Subtract $T-R$ from that sum to obtain $f(P,R)$. If $R\ge T$, the answer is $R-T$. When the bit range is inadequate the code uses a weaker bound, often zero. Bottom suffixes use 128 bits, retaining an endpoint if the lookup would exceed the range.
+
+Offsets of future releases and possible bottom ends are at most 38. A set bit records a date, while its released height is stored separately to account for simultaneous endings. Search paths and counters are local to each worker. A limit or storage error invalidates a run unless the affected search is completed again.
+
+\topic{Size of the counters}
+The maximum observed event count per root is $N=140\,942\,936\,665$. Each root has at least four sides, since even $38+37+36<132$. At most 33 sizes remain. Replacing them, in increasing order, by $2,\ldots,34$ can only reduce subset sums. Thus an event generates at most $K=\sum_{i=0}^{138}[X^i]\prod_{s=2}^{34}(1+X^s)=24\,190\,361$ subsets, including intermediate choices. There is at most one call to \file{fill} per such subset and at most one direct call to \file{next} from it. Even counting early rejections, $1+2NK<2^{63}$. The event counter itself stops the run on exceeding $2^{58}$.
+
+
+\clearpage
+\section{The enumeration and its ten outputs}\label{computation}
+
+\begin{result}
+The recurrence with the tests above leaves exactly ten distinct horizontal vectors. The four sets of sides at zero are $\{17,19,31,34,37\}$, $\{21,22,29,32,34\}$, $\{23,25,29,30,31\}$ and $\{29,35,36,38\}$. They give $1,2,6,1$ vectors respectively.
+\end{result}
+
+\noindent The following table is the complete 12-part run of the projection program. An event is a visit counted at the increment of \file{nodes} in \file{next}, after its initial rejection tests.
+\begin{center}
+\small\setlength{\tabcolsep}{12pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Minimum $a$ & Initial sets & Events & Vectors\\
+\midrule
+2--13 & 9\,696\,658 & 307\,176\,072\,811 & 0 \\
+14--17 & 3\,171 & 1\,020\,119\,641\,645 & 1 \\
+18 & 237 & 474\,557\,340\,381 & 0 \\
+19 & 165 & 621\,436\,067\,178 & 0 \\
+20 & 129 & 697\,244\,581\,236 & 0 \\
+21 & 97 & 705\,900\,558\,270 & 2 \\
+22 & 68 & 608\,507\,574\,753 & 0 \\
+23--25 & 55 & 464\,038\,268\,580 & 6 \\
+26--27 & 1 & 62\,749\,541\,967 & 0 \\
+28 & 1 & 70\,573\,460\,139 & 0 \\
+29 & 2 & 197\,613\,241\,035 & 1 \\
+30--38 & 11 & 331\,726\,209\,241 & 0 \\
+\midrule
+Total & $9\,700\,595$ & $5\,561\,642\,557\,236$ & 10\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Below, read the two parts of each row together. Column $s$ gives $z_s$. The labels 23a and 23b distinguish two geometric arguments. In \file{survivors23.json} the last two rows are 23a and the first four are 23b, in their respective orders.
+\begin{center}
+\footnotesize\setlength{\tabcolsep}{1pt}\renewcommand{\arraystretch}{1.03}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrrrrrrrrrrr@{}}
+\toprule
+ID & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 & 16 & 17 & 18 & 19 & 20 \\
+\midrule
+17 & 98 & 31 & 90 & 98 & 94 & 98 & 98 & 73 & 90 & 94 & 82 & 34 & 33 & 90 & 17 & 0 & 82 & 0 & 19 \\
+21.1 & 29 & 105 & 47 & 90 & 95 & 74 & 21 & 61 & 90 & 21 & 57 & 57 & 47 & 46 & 74 & 29 & 29 & 32 & 61 \\
+21.2 & 29 & 105 & 47 & 96 & 90 & 74 & 21 & 61 & 90 & 21 & 57 & 57 & 47 & 46 & 74 & 29 & 29 & 32 & 61 \\
+23a.1 & 23 & 25 & 31 & 100 & 31 & 23 & 29 & 53 & 90 & 51 & 23 & 90 & 37 & 90 & 35 & 51 & 87 & 68 & 62 \\
+23a.2 & 26 & 23 & 31 & 100 & 31 & 23 & 29 & 53 & 90 & 51 & 23 & 90 & 37 & 90 & 35 & 51 & 87 & 68 & 62 \\
+23b.1 & 23 & 85 & 86 & 86 & 23 & 23 & 23 & 91 & 76 & 75 & 63 & 76 & 86 & 85 & 89 & 50 & 67 & 31 & 85 \\
+23b.2 & 23 & 85 & 95 & 95 & 23 & 23 & 23 & 86 & 76 & 75 & 63 & 76 & 86 & 85 & 89 & 50 & 67 & 31 & 85 \\
+23b.3 & 23 & 86 & 85 & 86 & 23 & 23 & 23 & 91 & 76 & 75 & 63 & 76 & 86 & 85 & 89 & 50 & 67 & 31 & 85 \\
+23b.4 & 23 & 86 & 86 & 85 & 23 & 23 & 23 & 90 & 76 & 75 & 63 & 76 & 86 & 85 & 89 & 50 & 67 & 31 & 85 \\
+29 & 108 & 66 & 48 & 105 & 29 & 110 & 67 & 66 & 38 & 106 & 36 & 66 & 79 & 93 & 92 & 75 & 48 & 86 & 66 \\
+\bottomrule
+\end{tabular*}
+\par\medskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrrrrrrrrrr@{}}
+\toprule
+ID & 21 & 22 & 23 & 24 & 25 & 26 & 27 & 28 & 29 & 30 & 31 & 32 & 33 & 34 & 35 & 36 & 37 & 38 \\
+\midrule
+17 & 39 & 60 & 59 & 82 & 73 & 34 & 47 & 31 & 74 & 60 & 0 & 106 & 105 & 0 & 103 & 37 & 0 & 100 \\
+21.1 & 0 & 0 & 51 & 22 & 32 & 46 & 81 & 72 & 0 & 108 & 70 & 0 & 105 & 0 & 34 & 69 & 101 & 100 \\
+21.2 & 0 & 0 & 51 & 22 & 32 & 46 & 81 & 72 & 0 & 108 & 70 & 0 & 105 & 0 & 34 & 69 & 101 & 100 \\
+23a.1 & 82 & 31 & 0 & 29 & 0 & 25 & 79 & 51 & 0 & 0 & 0 & 106 & 105 & 66 & 103 & 30 & 53 & 100 \\
+23a.2 & 82 & 31 & 0 & 29 & 0 & 25 & 79 & 51 & 0 & 0 & 0 & 106 & 105 & 66 & 103 & 30 & 53 & 100 \\
+23b.1 & 31 & 63 & 0 & 52 & 0 & 52 & 25 & 78 & 0 & 0 & 0 & 106 & 105 & 29 & 103 & 67 & 30 & 100 \\
+23b.2 & 31 & 63 & 0 & 52 & 0 & 52 & 25 & 78 & 0 & 0 & 0 & 106 & 105 & 29 & 103 & 67 & 30 & 100 \\
+23b.3 & 31 & 63 & 0 & 52 & 0 & 52 & 25 & 78 & 0 & 0 & 0 & 106 & 105 & 29 & 103 & 67 & 30 & 100 \\
+23b.4 & 31 & 63 & 0 & 52 & 0 & 52 & 25 & 78 & 0 & 0 & 0 & 106 & 105 & 29 & 103 & 67 & 30 & 100 \\
+29 & 117 & 116 & 29 & 67 & 91 & 79 & 52 & 38 & 0 & 108 & 36 & 106 & 105 & 35 & 0 & 0 & 69 & 0 \\
+\bottomrule
+\end{tabular*}
+\end{center}
+The chain test can have several witnesses for the same vector. Counting paths from 0 to 138 with steps $s>a$ beginning at $z_s$ gives 23 bottom chains in all. The following arguments use only the vectors and therefore cover every choice of chain.
+
+\clearpage
+\section{Which columns must be full?}\label{force}
+Let $j$ be a column in the compressed interval of $s$ and put $k=j+1$. If the true interval misses this column, its start must satisfy $x_s\ge k$ because $z_s\le x_s$. By~\eqref{area}, this costs $s(k-z_s)$ units of prefix area. All other losses are nonnegative. With $B(k)=13$ for $k\le69$ and $B(k)=26$ otherwise, square $s$ is therefore forced in column $j$ whenever
+\begin{equation}\label{forced}
+ s(k-z_s)>B(k)-D_z(k).
+\end{equation}
+
+The table gives the columns used below. For each group and column, $m$ is the minimum left side of~\eqref{forced} over the listed squares and all the vectors in that group. The number $U$ is the maximum right side over those vectors. Every row has $m>U$, and the listed sizes sum to 138. Hence those vertical intervals tile the height in every putative packing.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.04}\setlength{\tabcolsep}{13pt}
+\begin{tabular}{@{}lrlrr@{}}
+\toprule
+Group & $j$ & Forced sizes & $m$ & $U$\\
+\midrule
+17 & 19 & 16,20,31,34,37 & 20 & 11 \\
+17 & 34 & 13,14,20,26,28,37 & 13 & 9 \\
+17 & 39 & 13,14,21,26,28,36 & 21 & 7 \\
+17 & 47 & 21,26,27,28,36 & 27 & 7 \\
+17 & 60 & 22,23,27,30,36 & 22 & 2 \\
+17 & 74 & 9,22,23,25,29,30 & 18 & 13 \\
+\addlinespace[3pt]
+21 & 61 & 9,12,13,20,23,26,35 & 9 & 7 \\
+21 & 72 & 20,23,28,31,36 & 28 & 5 \\
+21 & 74 & 7,16,20,28,31,36 & 7 & 5 \\
+21 & 81 & 16,27,28,31,36 & 27 & 5 \\
+21 & 101 & 27,36,37,38 & 37 & 0 \\
+21 & 108 & 30,33,37,38 & 30 & 0 \\
+\addlinespace[3pt]
+23a & 29 & 7,8,12,24,26,30,31 & 8 & 6 \\
+23a & 32 & 4,6,8,12,22,24,26,36 & 8 & 5 \\
+23a & 51 & 11,17,22,24,28,36 & 11 & 5 \\
+23a & 62 & 17,20,28,36,37 & 20 & 5 \\
+\addlinespace[3pt]
+23b & 63 & 12,17,22,24,26,37 & 12 & 7 \\
+23b & 67 & 12,18,22,24,26,36 & 18 & 7 \\
+23b & 78 & 10,11,13,18,22,28,36 & 28 & 15 \\
+23b & 100 & 16,20,28,36,38 & 38 & 6 \\
+23b & 106 & 32,33,35,38 & 32 & 0 \\
+\addlinespace[3pt]
+29 & 0 & 29,35,36,38 & 29 & 13 \\
+29 & 31 & 6,23,35,36,38 & 18 & 13 \\
+29 & 36 & 12,23,31,34,38 & 12 & 6 \\
+29 & 49 & 4,18,23,28,31,34 & 8 & 6 \\
+29 & 52 & 18,27,28,31,34 & 27 & 6 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For example, in group 17 at $j=34$ the starts of $13,14,20,26,28,37$ are respectively $34,33,19,34,31,0$. The minimum loss is 13, while the first 35 columns already have four holes after compression. This leaves only nine possible additional holes.
+
+\begin{lemma}[Exchange of intervals]\label{exchange}
+Let $A$ and $B$ be the size sets of two full columns. If the only common subset sums of $A\setminus B$ and $B\setminus A$ are zero and their common total, then for a nonempty exchange both difference sets fill the same single vertical interval.
+\end{lemma}
+\begin{proof}
+Remove the intervals of the squares common to both columns. The remaining components are identical on the two vertical axes. Each has positive length expressible as a subset sum on both sides. Hence one component already uses the entire remaining length.
+\end{proof}
+
+\clearpage
+\section{Five contradictions}\label{end}
+Write $[p,q,\ldots]$ for a single interval tiled by the named squares in some order. Each comparison below uses Lemma~\ref{exchange}. Its subset-sum hypothesis can be checked from the preceding table by starting with $\{0\}$ and replacing the sum set $F$ by $F\cup(F+s)$ for each size $s$ in a difference set. The 19 comparisons are also checked in \file{checkHand.py}.
+
+\topic{Group 17}
+Columns 19 and 34 make $[13,14,26,28]$ one interval. Columns 34 and 39 exchange $[20,37]$ for $[21,36]$. Thus column 39 consists of the first interval and $[21,36]$. Columns 39 and 47 replace $[13,14]$ by $[27]$. The two intervals in column 47 are now $[26,27,28]$ and $[21,36]$.
+
+Columns 47 and 60 force $[21,26,28]$ to be one interval. It crosses the boundary between the two previous intervals, leaving 27 and 36 at opposite ends of the height. They keep these positions in column 60. But columns 60 and 74 force them to touch, despite a distance of $138-27-36=75$ between them.
+
+\topic{Group 21}
+Columns 72 and 101 share only 36, so the exchange forces 36 against an outer edge. Columns 61 and 72 force $[28,31,36]$. Square 20 is outside this interval in column 72 and is separated from 36 by at least $28+31=59$. Yet columns 101 and 108 force $[27,36]$, and columns 74 and 81 give $[7,20]=[27]$ as intervals. The distance from 20 to 36 is at most seven.
+
+\topic{Group 23a}
+Compare 29 with 32, and 32 with 51. In column 32 both $P=[4,6,22,36]$ and $Q=[4,6,8,12,26]$ are intervals. They overlap in 4 and 6 and neither contains the other. Thus $P\setminus Q$ consists of the interval $[22,36]$ immediately next to $Q$. In column 51 the latter is replaced by $[11,17,28]$. The two adjacent groups leave 24 at one end of their union.
+
+Comparing 51 with 62 forces $[11,22,24]$. Starting from 24, this interval would have to pass through the whole nearer group to reach the farther group. But it contains only one member of each group.
+
+\topic{Group 23b}
+Columns 63 and 67 force $[18,36]$. Columns 100 and 106 share only 38, forcing 38 against an outer edge. Comparing 78 and 100 gives
+\[
+ [10,11,13,18,22]=[16,20,38].
+\]
+This interval of length 74 touches the same edge. At the other end of column 78 the remaining 64 units are filled by 28 and 36. Since 36 touches 18, it is adjacent to the interval of length 74, so 28 is at the outer edge. In column 67 the same space of length 28 beside 36 must be filled from $12,18,22,24,26$. No single size is 28 and the two smallest already sum to 30.
+
+\topic{Group 29}
+Columns 0 and 31 force $[6,23]$. Columns 31 and 36 give $[6,35,36]=[12,31,34]$, so 23 touches one end of $[12,31,34]$. Columns 36 and 49 force $[12,38]$. Square 38 must touch the other end of $[12,31,34]$. Columns 36 and 52 nevertheless force $[12,23,38]$, which omits 31 and 34 between 23 and 38.
+
+\medskip
+For clarity, the last comparison has the difference sets $\{12,23,38\}$ and $\{18,27,28\}$. Their subset sums in increasing order are
+\[
+ \{0,12,23,35,38,50,61,73\},\qquad
+ \{0,18,27,28,45,46,55,73\}.
+\]
+They share only 0 and 73, as required.
+
+The five cases exclude all ten vectors. By Lemma~\ref{retention}, the bounds of Section~\ref{bounds} and the computational result, this excludes 138 for $S$. Rounding and the packing in Section~\ref{witness} now prove Theorem~\ref{thm}.\unskip\nobreak\hfill\(\square\)
+
+
+\clearpage
+\section{How to reproduce the computation}\label{reproduction}
+
+The public repository \project\ contains a standalone program \file{prove38.py}. For the archived run its SHA-256 digest is
+\begin{center}\small\ttfamily
+8d05d9499cb2bc4874cffbebbe59eae19e2ac5b00c0ace4ed0654f07dcbd37fd
+\end{center}
+Use 64-bit little-endian Python 3.10 or newer with assertions enabled, and Clang or GCC supporting C++20 and unsigned 128-bit integers. The program compiles the embedded source into a temporary library. The search starts without precomputed tables or terminal vectors. In a fresh directory containing just this program run
+\begin{center}
+\verb|python -B -X utf8 prove38.py --threads 8 --out fresh|
+\end{center}
+The search requires substantial CPU time. A partial run with \file{--lo 31 --hi 38} visits eight initial sets and only tests the setup. A single root can be selected by \file{--case} and the decimal sum of $2^s$ over its members. Reusing a prior output directory resumes saved blocks.
+
+\topic{Independent checks}
+The search tests vertical consistency by building full columns from the bottom. Choose a least filled column. In a true simultaneous tiling its next square must be next in every listed column containing it, since no such column can be below the least height or filled past that square's bottom. Try all such squares. This test rejects all ten vectors. The interval arguments provide a second check. Running \file{python -I -S -B -X utf8 quick38.py} from the repository checks coordinates,~\eqref{census}, the ten vectors and the induced order contradictions.
+
+A second implementation tests geometric constraints earlier. On the same list of initial sets it counted $4\,629\,547\,316\,762$ events and found no feasible leaf. It uses the same mathematical normalization. A fresh 12-part run of the projection program agreed with its earlier computation on the event count for each root and all output vectors. Raw blocks may be written in different orders by different threads. The supplementary archive in \release\ includes both sets of records and the checking programs. Checking these records alone does not rerun the search.
+
+\topic{Scope and disclosure}
+Lean 4.33.1 with Mathlib checks the upper bound, rounding and the exclusions for the ten listed vectors. The full search still relies on the mathematical analysis, implementation, compiler and execution. In particular the final implication in \file{Head38.lean} takes a bound on the number of minimal prefixes as a hypothesis. OpenAI Codex was used extensively for mathematical reasoning, implementation, tests, Lean proofs, and drafting this manuscript. The manuscript is available for independent review.
+
+\begingroup
+\small
+\setlength{\parskip}{0pt}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{oeis} OEIS Foundation. \href{https://oeis.org/A005842}{A005842, smallest enclosing square for squares of consecutive sides}. See the comments on conjectural terms.
+\bibitem{friedman} E.\ Friedman. \href{https://erich-friedman.github.io/mathmagic/1099.html}{Math Magic, October 1999, question 3}. Updated October 2010.
+\bibitem{dosa} G.\ D\'osa, Z.\ L\'angi and Z.\ Tuza. \emph{Covering a square by congruent squares}. \href{https://arxiv.org/abs/2601.16535v1}{arXiv:2601.16535v1}, 2026, Section 1.
+\bibitem{pegg} E.\ Pegg. \href{https://math.stackexchange.com/questions/2049089}{Packing squares 1 to 38 in a size 138 square}. Mathematics Stack Exchange, question 2049089, 2016.
+\bibitem{vol} Vol Case. \href{https://volcase.com/articles/research-square-packing-38-squares}{Progress on Ed Pegg's 38-Square Packing Problem}. Revised December 2026.
+\bibitem{huang} E.\ Huang and R.\ E.\ Korf. \href{https://doi.org/10.1613/jair.3735}{Optimal rectangle packing: An absolute placement approach}. \emph{Journal of Artificial Intelligence Research} 46 (2013), 47--87.
+\bibitem{houg} S.\ Hougardy. \href{https://www.or.uni-bonn.de/~hougardy/paper/PerfectRectanglePacking.pdf}{A scale invariant exact algorithm for dense rectangle packing problems}. University of Bonn, June 2012.
+\end{thebibliography}
+\endgroup
+\end{document}

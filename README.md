@@ -2,7 +2,7 @@
 
 **The minimum side is 139 for axis-parallel packing.** This repository presents a computer-assisted proof for one square of each integer side from 1 through 38. Coordinates and the container side may be real. Boundaries may touch. Arbitrary rotations are outside the model.
 
-[Chinese paper (18 pages)](paper/Squares38-ZH.pdf) · [Proof in English](PROOF.md) · [Full search](prove38.py) · [Upper-bound coordinates](example139.txt) · [Releases](https://github.com/Smart-turtle/squares-1-to-38/releases)
+[English paper (10 pages)](paper/Squares38-EN.pdf) · [Chinese paper (18 pages)](paper/Squares38-ZH.pdf) · [Short proof](PROOF.md) · [Full search](prove38.py) · [Release and raw records](https://github.com/Smart-turtle/squares-1-to-38/releases/tag/v1.0.0)
 
 **Status.** Research manuscript for independent review. The exclusion of 138 uses external exhaustive computation. Lean checks individual mathematical results, including the construction and terminal exclusions. A kernel proof of the entire enumeration is still missing. This project has no peer-review or formal-judge acceptance to report. OpenAI Codex assisted substantially with the mathematics, programming, verification and writing.
 
@@ -50,9 +50,26 @@ A single surviving root can be reproduced with `python -B prove38.py --case 1567
 
 The SHA-256 of the exact search program is `8d05d9499cb2bc4874cffbebbe59eae19e2ac5b00c0ace4ed0654f07dcbd37fd`. The [run manifest](records/parts.json) describes the archived run. Thread scheduling can change raw block order, so compare counts and vectors in canonical order.
 
+## Compare any completed run
+
+For a run saved in `fresh`, compare every layer with the archived calculation. For the original 12-part run, extract the [supplementary archive](https://github.com/Smart-turtle/squares-1-to-38/releases/download/v1.0.0/MSE-2049089-grid-1218-unified.zip) into the repository root. Use the matching command below.
+
+~~~sh
+python -I -S -B -X utf8 checkResults.py fresh
+python -I -S -B -X utf8 checkResults.py MSE38/whole
+~~~
+
+The comparison reorders blocks, checks the digest of each ordered list of counters and checks the exact output vectors against their root ranks. It verifies saved results without recomputing the search. It rejects incomplete, overlapping or altered results. See the [expected layer counts](records/layers.json), [original comparison](records/comparison.log) and [release checksums](records/release-sha256.txt).
+
+To check the larger archive, change to its `MSE38` directory and run `python -B -X utf8 check38.py`. An additional `python -I -S -B -X utf8 checkExtra38.py` runs 24 more checks, including a C++ compilation. Several historical experiments in the archive refer to local build paths. Use the standalone program at the repository root for a clean search.
+
+## Build the paper
+
+The [English source](paper/main.tex) and [vector figure](paper/packing.pdf) are sufficient. In the `paper` directory run `pdflatex -no-shell-escape -halt-on-error main.tex` twice. The figure is generated from the coordinates by [figure.py](paper/figure.py) using ReportLab and pypdf. The manuscript is unsigned. The source ZIP is a preparation aid for human author review, with no arXiv submission associated with it.
+
 ## Lean and visual checks
 
-Each file in [lean](lean) stands on its own in a Lean 4.33.1 project with matching Mathlib. Run `lake env lean --trust=0 path/to/file.lean` in that environment. Check each separately.
+Each file in [lean](lean) stands on its own in a Lean 4.33.1 project with matching Mathlib. Run `lake env lean --trust=0 path/to/file.lean` in that environment. Check each separately. The [tested Mathlib revision](https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474) and the Lean version matter. The axiom reports for [PackingBounds38](records/PackingBounds38.log), [Ten38](records/Ten38.log) and [Head38](records/Head38.log) were collected separately.
 
 - [PackingBounds38.lean](lean/PackingBounds38.lean) verifies the construction in 139, rounding and results for smaller sets of squares.
 - [Ten38.lean](lean/Ten38.lean) excludes the ten listed vectors by full-column contacts.

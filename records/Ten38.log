@@ -1,0 +1,2 @@
+'Squares38.inventory' does not depend on any axioms
+'Squares38.escapes' depends on axioms: [propext, Classical.choice, Quot.sound]
