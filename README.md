@@ -45,6 +45,10 @@ After rounding, removing the unit square leaves 26 empty cells in a hypothetical
 
 All ten vectors force incompatible vertical orders. The [12-part replay](records/partMatch.log) covered all 9,700,595 roots and counted 5,561,642,557,236 search events. A second implementation using earlier geometric exclusions counted 4,629,547,316,762 events over the same roots. The two computations share a mathematical reduction. The 12-part replay uses the projection code again.
 
+[Why two rows survive the earlier geometric tests](GEOMETRY.md). Both are among the six rows of mask 3800039424 and both fail the planar test. Recompiling that program and turning off just the early geometry check recovers all six for this root.
+
+[两行与十行的关系](GEOMETRY.md#为什么一套记录有两行另一套有十行)给出了开关几何检验的复算记录，以及两行共用的手算矛盾。
+
 ## Reproduce the results
 
 Use a 64-bit little-endian environment with Python 3.10 or newer, assertions enabled. From the repository root, run the following standard-library checks.

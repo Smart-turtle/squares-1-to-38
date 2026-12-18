@@ -1,0 +1,16 @@
+clang version 22.1.4 -std=c++20 -O3 -shared -fno-exceptions -fno-rtti
+Cutoff tests passed. Starting the complete root.
+Completed 1023 events 9163460648 leaves 2
+Completed 1022 events 10907444087 leaves 6
+All ten counters and both output rows match the archived geometric run.
+Turning off the early geometry check recovers all six projection rows.
+Indices in survivors23.json, numbering from one 6 5
+Ten distinct vectors of length 37 and 23 bottom chains.
+17 6 full columns, first empty domain after comparison (60, 74, 1)
+21 6 full columns, first empty domain after comparison (101, 108, 1)
+23a 4 full columns, first empty domain after comparison (51, 62, 1)
+23b 5 full columns, first empty domain after comparison (100, 106, 1)
+29 5 full columns, first empty domain after comparison (36, 52, 1)
+All 26 rows, 19 exchanges and five contradictions checked.
+The two geometric leaves are 23a.2 and 23a.1. Neither can give a packing.
+One root only. The rest of the enumeration is separate.
